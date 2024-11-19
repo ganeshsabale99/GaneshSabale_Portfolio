@@ -140,10 +140,10 @@ const SkillsImages = [
     id: 6,
     skillName: "Redux",
   },
-  {
-    id: 7,
-    skillName: "MySQL",
-  },
+  // {
+  //   id: 7,
+  //   skillName: "MySQL",
+  // },
   {
     id: 8,
     skillName: "Material-UI",
@@ -152,16 +152,16 @@ const SkillsImages = [
     id: 9,
     skillName: "Chakra-UI",
   },
-  {
-    id: 10,
-    skillName: "TypeScript",
-  }
+  // {
+  //   id: 10,
+  //   skillName: "TypeScript",
+  // }
 ];
 
 const AboutSection = {
   id: "about",
   title: "about me",
-  paragraph: `Hello! My name is Ganesh Sabale, Passionate Skilled, collaborative, and attentive Full Stack Web Developer specialization in MERN stack. I am a learner and explorer constantly seeking better quality, efficiency, and a healthy environment and I enjoy problem-solving and learning from the challenges that come along. Thus, the challenges bring the best out of me. I built a number of web applications and 3 major projects and I am looking for an environment that will allow me to implement the best of my knowledge.`,
+  paragraph: `Hello! I’m Ganesh Sabale, a passionate and skilled Frontend Web Developer with 2 years of experience, specializing in React.js and the MERN stack. I’m dedicated to creating responsive, user-friendly, and high-performing web applications while constantly seeking to improve quality, efficiency, and collaboration. Problem-solving is one of my strengths, and I thrive on the challenges that help me learn and grow. I’ve successfully built several web applications, including 3 major projects, and am looking for an environment that will allow me to leverage my skills and continue expanding my knowledge as part of a dynamic team.`,
   paragraph2: `I have a passion to learn everything new ❤, contributing to the progress of mankind, and show creativity and possibilities in everything I do ✨.`,
 };
 const AboutServices = {
@@ -251,13 +251,13 @@ const footerSocialData = [
     id: 4,
     socialName: "Mobile",
     socialImg: "fa fa-mobile",
-    socialURL: "tel:+919975322622",
+    socialURL: "tel:+918446784175",
   },
 ];
 
 const copyright = {
   first__word: "Copyright",
-  second__word: "Ganesh Sabale 2022",
+  second__word: "Ganesh Sabale 2024",
 };
 
 export {
