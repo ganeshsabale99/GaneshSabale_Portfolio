@@ -1,0 +1,87 @@
+/* the canvas stays fixed to the screen; clip-path keeps it inside <main> */
+.glass-backdrop {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  clip-path: inset(0);
+}
+
+.glass-backdrop canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* melts the top of the sections into the bottom of the hero */
+.glass-backdrop__blend {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 420px;
+  background: linear-gradient(#040d30, rgba(4, 13, 48, 0));
+}
+
+.glass-backdrop__glow {
+  position: fixed;
+  width: 900px;
+  height: 900px;
+  pointer-events: none;
+}
+
+.glass-backdrop__glow--blue {
+  top: -20vh;
+  left: -300px;
+  background: radial-gradient(closest-side, rgba(20, 110, 255, 0.42), rgba(20, 110, 255, 0));
+}
+
+.glass-backdrop__glow--cyan {
+  right: -320px;
+  bottom: -25vh;
+  background: radial-gradient(closest-side, rgba(34, 190, 238, 0.3), rgba(34, 190, 238, 0));
+}
+
+.glass-backdrop__glow--violet {
+  top: 20vh;
+  left: 30vw;
+  background: radial-gradient(closest-side, rgba(85, 80, 255, 0.28), rgba(85, 80, 255, 0));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glass-backdrop__glow--blue {
+    animation: glow-blue 22s ease-in-out infinite alternate;
+  }
+  .glass-backdrop__glow--cyan {
+    animation: glow-cyan 27s ease-in-out infinite alternate;
+  }
+  .glass-backdrop__glow--violet {
+    animation: glow-violet 19s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow-blue {
+  to {
+    transform: translate(38vw, 34vh) scale(1.15);
+  }
+}
+
+@keyframes glow-cyan {
+  to {
+    transform: translate(-34vw, -38vh) scale(0.9);
+  }
+}
+
+@keyframes glow-violet {
+  from {
+    transform: translate(-24vw, 22vh);
+  }
+  to {
+    transform: translate(26vw, -30vh) scale(1.2);
+  }
+}

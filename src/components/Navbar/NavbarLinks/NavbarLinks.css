@@ -3,7 +3,9 @@
   color: var(--main-color, #2ecc71);
   transition: width 0.3s ease, color 0.3s ease;
 }
-.navbar-light .navbar-nav .nav-link {
-  /* color: rgba(0, 0, 0, 0.6); */
-  color: var(--text-color, #222831b7);
+.navbar-dark .navbar-nav .nav-link {
+  color: var(--text-color, #d5def7);
+}
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--main-color, #3fbcff);
 }

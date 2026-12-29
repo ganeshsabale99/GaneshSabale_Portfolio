@@ -1,12 +1,17 @@
 import React from "react";
 import "./SkillContainer.css";
 import SkillsComponent from "../../components/SkillsComponent/SkillsComponent";
-import { SkillsImages, SkillsSection } from "../../portfolioData";
+import { skillGroups, SkillsSection } from "../../portfolioData";
 
 export default function SkillContainer() {
-  const skills = SkillsImages.map((item) => {
-    return <SkillsComponent key={item.id} skillName={item.skillName} />;
-  });
+  const skills = skillGroups.map((group) => (
+    <SkillsComponent
+      key={group.id}
+      title={group.title}
+      fontIcon={group.fontIcon}
+      skills={group.skills}
+    />
+  ));
 
   return (
     <section
@@ -20,9 +25,7 @@ export default function SkillContainer() {
         >
           {SkillsSection.title}
         </h2>
-        <section className="skill-holder row justify-content-center position-relative mx-auto">
-          {skills}
-        </section>
+        <div className="skill-holder">{skills}</div>
       </div>
     </section>
   );

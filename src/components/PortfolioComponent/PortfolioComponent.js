@@ -1,4 +1,5 @@
 import React from "react";
+import TechList from "../TechList/TechList";
 import "./PortfolioComponent.css";
 
 /*
@@ -9,61 +10,60 @@ import "./PortfolioComponent.css";
 
 export default function PortfolioComponent(props) {
   return (
-    <article
-      data-aos-anchor-placement="bottom-bottom"
-      className={`card-item ${props.filter__word} my-4  all col-12 col-md-6 col-lg-12`}
-    >
-      <div className="wrapper card shadow-sm my-lg-0">
-        <div className="row card__detail--wrapper no-gutters">
-          <div className="card__container position-relative col-12 col-lg-6 p-4">
+    <article className={`project glass ${props.imgURL ? "" : "project--work"} ${
+        props.filter__word
+      } all`}>
+      <span className="glass__light" aria-hidden="true"></span>
+      {props.imgURL ? (
+        <a
+          className="project__image"
+          aria-label={`${props.liveDemoText}: ${props.projectName}`}
+          rel="noopener noreferrer"
+          target="_blank"
+          href={props.liveDemo}
+        >
+          {/* width and height reserve the space, so the page does not jump when it loads */}
+          <img src={props.imgURL} alt="" width="1350" height="627" loading="lazy" />
+          <span className="project__category">{props.category}</span>
+        </a>
+      ) : (
+        <div className="project__image project__image--icon">
+          <i className={props.fontIcon}></i>
+          <span className="project__category">{props.category}</span>
+        </div>
+      )}
+      <div className="project__body">
+        <h3>{props.projectName}</h3>
+        <p>{props.project__info}</p>
+        <TechList items={props.technologies.map((name) => ({ name }))} />
+        {props.liveDemo ? (
+          <div className="project__links">
             <a
-              aria-label={props.liveDemoText}
-              rel="noopener "
-              target="_blank "
+              className="project__link project__link--main"
+              aria-label={`${props.liveDemoText}: ${props.projectName}`}
+              rel="noopener noreferrer"
+              target="_blank"
               href={props.liveDemo}
             >
-              <figure className="m-0 position-relative">
-                <img
-                  className="card__image img-fluid rounded-lg"
-                  src={props.imgURL}
-                  alt={props.projectName}
-                  loading="lazy"
-                />
-              </figure>
+              <i className="fas fa-external-link-alt"></i> {props.liveDemoText}
             </a>
+            {props.sourceURL && (
+              <a
+                className="project__link"
+                aria-label={`${props.sourceCodeText}: ${props.projectName}`}
+                rel="noopener noreferrer"
+                target="_blank"
+                href={props.sourceURL}
+              >
+                <i className="fab fa-github"></i> {props.sourceCodeText}
+              </a>
+            )}
           </div>
-          <div className="card__detail--holder position-relative  p-4  col-12  col-lg-6">
-            <div className="details__wrapper position-relative h-100">
-              <div className="card__detail position-relative align-self-lg-center text-left ">
-                <h3 className="text-capitalize mb-3">{props.projectName}</h3>
-                <p className="mb-0">{props.project__info}</p>
-              </div>
-              <div className="link-holder d-inline-block align-self-end mt-3 w-100">
-                <a
-                  className="btn btn-md-lg"
-                  aria-label={props.liveDemoText}
-                  rel="noopener "
-                  target="_blank "
-                  href={props.liveDemo}
-                >
-                  <i className="mr-1 fab fa-github fa-fw"></i>
-                  {props.liveDemoText}
-                </a>
-                <a
-                  style={{ display: !props.sourceURL && "none" }}
-                  className="  btn btn-md-lg"
-                  aria-label={props.sourceCodeText}
-                  rel="noopener "
-                  target="_blank "
-                  href={props.sourceURL}
-                >
-                  <i className="mr-1 fas fa-globe-americas fa-fw"></i>
-                  {props.sourceCodeText}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        ) : (
+          <p className="project__private">
+            <i className="fas fa-lock"></i> {props.privateText}
+          </p>
+        )}
       </div>
     </article>
   );

@@ -1,29 +1,39 @@
 import React from "react";
+import GlassBackdrop from "../../components/GlassBackdrop/GlassBackdrop";
 import HeaderInfo from "../../components/HeaderInfo/HeaderInfo";
-import HeaderInfoImage from "../../components/HeaderInfoImage/HeaderInfoImage";
-import { headerInfo } from "../../portfolioData";
-import { headerImage } from "../../portfolioData";
+import HeroScene from "../../components/HeroScene/HeroScene";
+import TechIcon from "../../components/HeroScene/TechIcon";
+import techIcons from "../../components/HeroScene/techIcons";
+import { headerInfo, headerStats } from "../../portfolioData";
 
 import "./HeaderInfoContainer.css";
 
 export default function HeaderInfoContainer() {
   return (
-    <section className="header-info">
-      <div className="container ">
-        <div className="row  align-content-center">
-          <div className="col-12 col-lg-5 text-center">
-            <HeaderInfo
-              imgURL={headerInfo.imgURL}
-              name={headerInfo.name}
-              job={headerInfo.job}
-              resumeLink={headerInfo.resumeLink}
-              fontIcon={headerInfo.fontIcon}
-              AnchorText={headerInfo.AnchorText}
-            />
-          </div>
-          <div className="d-none d-lg-block col-lg-7 text-center">
-            <HeaderInfoImage headerImage_src={headerImage.headerImage_src} />
-          </div>
+    <section className="hero">
+      <GlassBackdrop />
+      <div className="hero__inner">
+        <HeaderInfo {...headerInfo} />
+        <div className="hero__stage">
+          <HeroScene />
+          <ul className="hero__stack">
+            {techIcons.map((icon) => (
+              <li key={icon.name}>
+                <TechIcon icon={icon} /> {icon.name}
+              </li>
+            ))}
+          </ul>
+          <ul className="hero__stats">
+            {headerStats.map((stat) => (
+              <li key={stat.id}>
+                <i className={stat.fontIcon}></i>
+                <div>
+                  <strong>{stat.value}</strong>
+                  <span>{stat.label}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

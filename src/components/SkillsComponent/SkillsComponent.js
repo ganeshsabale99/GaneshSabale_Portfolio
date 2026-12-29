@@ -1,4 +1,5 @@
 import React from "react";
+import TechList from "../TechList/TechList";
 import "./SkillsComponent.css";
 
 /*
@@ -6,12 +7,17 @@ import "./SkillsComponent.css";
  * @param {props} is getting it's data through the SkillContainer.js
  *
  */
-export default function SkillsComponent(props) {
+export default function SkillsComponent({ title, fontIcon, skills }) {
   return (
-    <article className="skill-item col-6 col-md-4 col-lg-3 p-3">
-      <div className="skills__container p-2  rounded d-flex justify-content-center align-items-center">
-        <p className="mb-0 py-5 h-100 w-100 rounded">{props.skillName}</p>
-      </div>
+    <article className="skill-group glass">
+      <span className="glass__light" aria-hidden="true"></span>
+      <h3 className="skill-group__title">
+        <span className="skill-group__badge">
+          <i className={fontIcon}></i>
+        </span>
+        {title}
+      </h3>
+      <TechList items={skills} />
     </article>
   );
 }

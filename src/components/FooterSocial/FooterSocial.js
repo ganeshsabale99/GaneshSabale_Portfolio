@@ -13,7 +13,7 @@ export default function FooterSocial(props) {
       href={props.socialURL}
       target="_blank "
       rel="noreferrer noopener "
-      className="footer__icon p-1 m-1 rounded-circle d-inline-flex position-relative justify-content-center align-items-center"
+      className="footer__icon p-1 m-2 d-inline-flex position-relative justify-content-center align-items-center"
       title={props.socialName}
       aria-label={props.socialName}
     >

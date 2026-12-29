@@ -1,10 +1,169 @@
-.header-info {
-  align-items: center;
+.hero {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  padding: 118px 0 2.5rem;
+  background: linear-gradient(rgba(4, 13, 48, 0) 72%, #040d30),
+    radial-gradient(34% 42% at 67% 80%, #0a3a94 0%, rgba(10, 58, 148, 0) 100%),
+    linear-gradient(100deg, #030b2a, #05133b 40%, #05143b);
+}
+
+/* dotted corners */
+.hero::before,
+.hero::after {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  background-image: radial-gradient(#2f6fe0 1.5px, transparent 2px);
+  background-size: 16px 16px;
+  opacity: 0.55;
+  content: "";
+}
+
+.hero::before {
+  top: 90px;
+  left: 0;
+  -webkit-mask-image: linear-gradient(135deg, #000, transparent 55%);
+  mask-image: linear-gradient(135deg, #000, transparent 55%);
+}
+
+.hero::after {
+  right: 0;
+  bottom: 0;
+  -webkit-mask-image: linear-gradient(315deg, #000, transparent 55%);
+  mask-image: linear-gradient(315deg, #000, transparent 55%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
   display: flex;
-  padding-top: calc(var(--padding-big, 6rem) + 50px);
-  padding-bottom: var(--padding-big, 6rem);
-  text-align: center;
-  color: var(--text-color);
-  height: 700px;
-  box-sizing: border-box;
+  align-items: center;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 0 1.5rem 0 4%;
+}
+
+.hero__inner > .hero-info {
+  flex: 0 0 35%;
+}
+
+.hero__stage {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.hero__stack,
+.hero__stats {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  color: #ffffff;
+  list-style: none;
+}
+
+.hero__stack {
+  justify-content: space-between;
+  margin: 0 8%;
+  padding: 0.7rem 1.6rem;
+  border: 1px solid #4a7fe0;
+  border-radius: 14px;
+  background-color: rgba(8, 22, 66, 0.65);
+  font-size: 0.85rem;
+}
+
+.hero__stack li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.hero__stack svg {
+  width: 28px;
+  height: 28px;
+  margin-right: 0.5rem;
+}
+
+.hero__stats {
+  margin: 1.4rem 8% 0;
+}
+
+.hero__stats li {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero__stats li + li {
+  border-left: 1px solid #38508f;
+}
+
+/* Font Awesome swaps each <i> for an <svg> */
+.hero__stats i,
+.hero__stats svg {
+  margin-right: 0.8rem;
+  color: #5c9dff;
+  font-size: 1.4rem;
+}
+
+.hero__stats strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.hero__stats span {
+  color: #d5def7;
+  font-size: 0.75rem;
+}
+
+@media only screen and (max-width: 1199px) {
+  .hero__stack {
+    margin: 0 2%;
+    padding: 0.7rem 1rem;
+    font-size: 0.75rem;
+  }
+  .hero__stack svg {
+    width: 22px;
+    height: 22px;
+  }
+  .hero__stats {
+    margin: 1.4rem 0 0;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .hero__inner {
+    display: block;
+    padding: 0 1rem;
+  }
+  .hero__stage {
+    margin-top: 1.5rem;
+  }
+}
+
+@media only screen and (max-width: 576px) {
+  .hero {
+    padding-top: 110px;
+  }
+  .hero__stack {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+  .hero__stack li {
+    margin: 0.35rem 0.6rem;
+  }
+  .hero__stats li {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 0 0.3rem;
+    text-align: center;
+  }
+  .hero__stats i,
+  .hero__stats svg {
+    margin: 0 0 0.4rem;
+  }
 }

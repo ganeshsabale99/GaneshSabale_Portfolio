@@ -1,70 +1,49 @@
-.contact .my__form input[type="text"],
-.contact .my__form input[type="email"],
-.contact .my__form textarea {
-  border: none;
-  border-bottom: 1px solid #cccccc;
-  box-shadow: none;
-  border-radius: 0;
+.contact__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 46rem;
+  margin: 0 auto 2rem;
+  text-align: left;
 }
 
-.contact .my__form .textarea__group,
-.contact .my__form textarea {
-  height: 100%;
+.contact__card {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
 }
 
-@media (max-width: 991px) {
-  .contact .my__form .textarea__group,
-  .contact .my__form textarea {
-    height: 200px;
-  }
+.contact__card:hover {
+  color: #ffffff;
+  text-decoration: none;
 }
 
-.contact button.custom__submit {
-  color: white;
-  padding: 12px 20px;
-  border: 1px solid #00d2ff;
-  background: linear-gradient(90deg, #3a47d5 0%, #00d2ff 100%);
-  width: 150px;
-  border-radius: 4px;
-  font-weight: bold;
-  text-transform: uppercase;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.5s ease;
-  z-index: 1;
+.contact__text {
+  min-width: 0;
 }
-.contact button.custom__submit::before {
-  content: "";
-  transform: translate(-25%, -25%);
-  background: linear-gradient(90deg, #00d2ff 0%, #3a47d5 100%);
-  position: absolute;
-  width: 200%;
+
+.contact__label,
+.contact__value {
   display: block;
-  left: 0;
-  top: 0;
-  height: 350%;
-  transition: all 0.5s ease;
-  z-index: -1;
-}
-.contact button.custom__submit:hover {
-  border: 1px solid #00d2ff;
 }
 
-.contact button.custom__submit:hover::before {
-  transform: translate(-25%, -25%) rotate(-180deg);
-  background: linear-gradient(135deg, #21d4fd 25%, #b721ff 75%);
+.contact__label {
+  color: #a9b6da;
+  font-size: 16px;
 }
 
-.hidden {
-  display: none;
-}
-
-input[type="text"]:focus,
-input[type="email"]:focus,
-textarea:focus,
-.form-control:focus,
-button[type="submit"]:focus {
+.contact__value {
+  font-size: 18px;
   font-weight: 500;
-  outline: 1px solid #00d2ff;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .contact__cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .contact__value {
+    font-size: 17px;
+  }
 }

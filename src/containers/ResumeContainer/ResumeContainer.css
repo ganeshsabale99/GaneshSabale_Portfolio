@@ -1,39 +1,73 @@
-.resume {
-  border-top-right-radius: 4rem;
-}
-.resume::before {
-  content: "";
-  border: 60px solid var(--section-background-color, #f2f2f2);
-  border-bottom-color: transparent;
-  border-left-color: transparent;
-  border-right-color: transparent;
-  position: absolute;
-  top: 106%;
-  left: 50%;
-  bottom: 0;
-  transform: translate(-50%, -50%);
-}
-.resume a {
-  line-height: 2.25rem;
-  color: var(--color-white);
-  margin-top: 1.5rem;
-  font-size: 1.5rem;
-  font-weight: 300;
-  text-transform: capitalize;
+.resume__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 2rem;
+  text-align: left;
 }
 
-@media only screen and (max-width: 576px) {
-  .resume a {
-    font-size: var(--font-size-info, 1.35rem);
-  }
+.resume__title {
+  display: flex;
+  align-items: center;
+  margin: 0 0 1.2rem;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
 }
-.resume .custom__button {
+
+.resume__timeline {
+  margin: 0 0 0 21px;
+  border-left: 2px solid var(--panel-border);
+  list-style: none;
+}
+
+.resume__timeline li {
   position: relative;
-  z-index: 1;
-  border: 1px solid var(--main-color);
+  padding-left: 1.6rem;
 }
 
-.resume .custom__button:hover {
-  color: white;
-  border: 1px solid #00d2ff;
+.resume__timeline li + li {
+  margin-top: 1.6rem;
+}
+
+.resume__timeline li::before {
+  position: absolute;
+  top: 6px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--main-color);
+  border-radius: 50%;
+  background-color: #05133b;
+  content: "";
+}
+
+.resume__date {
+  color: var(--main-color);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.resume__timeline h4 {
+  margin: 0.15rem 0 0;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.resume__timeline p {
+  margin: 0.3rem 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.resume__timeline .resume__place {
+  margin-top: 0;
+  color: #a9b6da;
+}
+
+@media (max-width: 767px) {
+  .resume__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

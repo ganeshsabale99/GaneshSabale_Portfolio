@@ -7,6 +7,7 @@ import "./css/bootstrap.min.css";
 import "./css/normalize.css";
 import "./css/style.css";
 import { main } from "./main";
+import revealCards from "./revealCards";
 import Main from "./containers/Main";
 
 // import { main } from "./main";
@@ -14,6 +15,7 @@ import Main from "./containers/Main";
 class App extends React.Component {
   componentDidMount() {
     main();
+    revealCards();
   }
 
   render() {

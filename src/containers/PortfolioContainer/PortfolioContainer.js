@@ -16,6 +16,10 @@ export default function PortfolioContainer() {
         liveDemo={item.liveDemo}
         projectName={item.projectName}
         imgURL={item.imgURL}
+        fontIcon={item.fontIcon}
+        privateText={portfolioSection.privateText}
+        category={item.category}
+        technologies={item.technologies}
         project__info={item.project__info}
         liveDemoText={item.liveDemoText}
         sourceCodeText={item.sourceCodeText}
@@ -38,7 +42,7 @@ export default function PortfolioContainer() {
 
   return (
     <section
-      className="portfolio custom__background padding-top-bottom text-center custom__outline"
+      className="portfolio padding-top-bottom text-center custom__outline"
       id={portfolioSection.title}
     >
       <div className="container">
@@ -48,13 +52,11 @@ export default function PortfolioContainer() {
         >
           {portfolioSection.title}
         </h2>
-        <p className="text-left">{portfolioSection.paragraph}</p>
-        <ul className="gallery__list list-inline  text-center mb-5">
+        <p className="portfolio__intro">{portfolioSection.paragraph}</p>
+        <div className="gallery__list" role="group" aria-label="Filter projects">
           {filterList}
-        </ul>
-        <section className="card-holder row justify-content-md-center justify-content-lg-start align-items-center">
-          {projects}
-        </section>
+        </div>
+        <div className="card-holder">{projects}</div>
       </div>
     </section>
   );

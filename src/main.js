@@ -67,14 +67,13 @@ export function main() {
     $(".filter").click(function () {
       $(this)
         .addClass("custom__active")
+        .attr("aria-pressed", "true")
         .siblings()
-        .removeClass("custom__active");
-      $($(this).data("filter")).fadeIn(500);
-      $(".card-holder")
-        .find("article")
-        .not($(this).data("filter"))
-        .fadeOut(1000);
-      console.log($(this).data("filter"));
+        .removeClass("custom__active")
+        .attr("aria-pressed", "false");
+      const cards = $(".card-holder").find("article").stop(true, true);
+      cards.not($(this).data("filter")).hide();
+      cards.filter($(this).data("filter")).fadeIn(400);
     });
   });
 

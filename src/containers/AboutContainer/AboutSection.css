@@ -1,0 +1,83 @@
+.about-me__intro {
+  max-width: 40rem;
+  margin: 0 auto 2rem;
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.about-me__body {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 20px;
+  text-align: left;
+}
+
+.about-me__points,
+.about-me__highlights {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+  list-style: none;
+}
+
+.about-me__highlights {
+  grid-template-columns: 1fr 1fr;
+}
+
+.about-me__points li,
+.about-me__highlights li {
+  display: flex;
+  padding: 1.2rem;
+}
+
+.about-me__badge {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 1rem;
+  border-radius: 12px;
+  background: var(--button-gradient);
+  color: #ffffff;
+}
+
+.about-me__points h3 {
+  margin: 0 0 0.3rem;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.about-me__points p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.about-me__highlights li {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.about-me__highlights strong {
+  color: var(--main-color);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.about-me__highlights strong + span {
+  margin-top: 0.3rem;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+@media (max-width: 991px) {
+  .about-me__body {
+    grid-template-columns: 1fr;
+  }
+}
