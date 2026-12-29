@@ -40,6 +40,16 @@ test("the mobile number and subject may be left out", async () => {
   expect(mail.text).toContain("Mobile: not given");
 });
 
+test("shows what the visitor typed as plain text in the designed email", async () => {
+  await post({ ...message, name: "<b>Asha</b>", message: "Line 1\n<script>alert(1)</script>" });
+  const { html } = sendMail.mock.calls[0][0];
+  expect(html).toContain("&lt;b&gt;Asha&lt;/b&gt;");
+  expect(html).toContain("Line 1<br>&lt;script&gt;");
+  expect(html).not.toContain("<script>");
+  expect(html).toContain("mailto:asha@example.com");
+  expect(html).toContain("tel:+919876543210");
+});
+
 test("refuses bad messages", async () => {
   const bad = [
     { ...message, name: " " },

@@ -20,17 +20,75 @@
   transition: left 0.3s ease;
 }
 
-.color-container .custom-span {
-  height: 15px;
-  cursor: pointer;
-  width: 15px;
-  padding: 16px;
+.color-toggler {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.color-toggler:focus {
+  outline: none;
+}
+
+.color-toggler:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.color-toggler--side {
+  position: absolute;
   top: 0;
   right: -33px;
+  width: 33px;
+  height: 34px;
   border: 1px solid var(--panel-border);
   border-left: 0;
   background-color: #0b1a4a;
-  position: absolute;
+}
+
+/* same look as the menu button beside it */
+.navbar .color-toggler--bar {
+  width: 46px;
+  height: 46px;
+  margin: 0 8px 0 auto;
+  border: 1px solid rgba(150, 185, 255, 0.35);
+  border-radius: 12px;
+  background-color: rgba(28, 46, 104, 0.45);
+}
+
+@media (min-width: 768px) {
+  .navbar .color-toggler--bar {
+    display: none;
+  }
+}
+
+/* phones have no free space at the side: the panel opens under the top bar */
+@media (max-width: 767px) {
+  .color-toggler--side {
+    display: none;
+  }
+
+  .color-container,
+  .color-container.show {
+    top: 72px;
+    left: auto;
+    right: 14px;
+    transform: none;
+    border: 1px solid var(--panel-border);
+    border-radius: 18px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  .color-container.show {
+    visibility: visible;
+    opacity: 1;
+  }
 }
 
 .color-container hr {

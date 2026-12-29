@@ -1,0 +1,71 @@
+.cursor {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.has-cursor .cursor {
+  opacity: 1;
+}
+
+.has-cursor,
+.has-cursor * {
+  cursor: none !important;
+}
+
+.has-cursor input,
+.has-cursor textarea,
+.has-cursor select {
+  cursor: text !important;
+}
+
+/* moved by Cursor.js; the shapes inside are centred on this point */
+.cursor__place {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.cursor__dot,
+.cursor__ring {
+  position: absolute;
+  border-radius: 50%;
+  transition: transform 0.25s ease, opacity 0.2s ease, background-color 0.25s ease;
+}
+
+.cursor__dot {
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(3, 10, 40, 0.55);
+}
+
+.cursor__ring {
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--main-color, #3fbcff);
+  box-shadow: 0 0 14px rgba(63, 188, 255, 0.35);
+}
+
+.cursor-on-link .cursor__ring {
+  background-color: rgba(255, 255, 255, 0.14);
+  transform: scale(1.45);
+}
+
+.cursor-pressed .cursor__ring {
+  transform: scale(0.8);
+}
+
+.cursor-on-text .cursor__dot,
+.cursor-on-text .cursor__ring {
+  opacity: 0;
+  transform: scale(0.4);
+}

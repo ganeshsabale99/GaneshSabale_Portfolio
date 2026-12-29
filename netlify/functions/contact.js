@@ -1,5 +1,6 @@
 const nodemailer = require("nodemailer");
 const contactSchema = require("../../src/contactSchema");
+const contactEmail = require("../contactEmail");
 
 /*
  * Emails a message from the contact form to the owner of the site.
@@ -66,14 +67,7 @@ exports.handler = async (event) => {
       // pressing Reply in Gmail answers the visitor
       replyTo: { name, address: email },
       subject: `Portfolio: ${subject || `message from ${name}`}`,
-      text: [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        `Mobile: ${phone || "not given"}`,
-        `Subject: ${subject || "not given"}`,
-        "",
-        message,
-      ].join("\n"),
+      ...contactEmail({ name, email, phone, subject, message }),
     });
     return reply(200, { ok: true });
   } catch (error) {

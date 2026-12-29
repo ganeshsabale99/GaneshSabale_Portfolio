@@ -1,11 +1,20 @@
 /*
- * Soft page scrolling: the mouse wheel glides to a stop, and links ease to their section.
- * Touch, trackpads, the keyboard and the scrollbar keep the browser's own scrolling.
+ * Soft page scrolling: the mouse wheel and the touchpad glide with a gentle start
+ * and stop, and links ease to their section. Touch screens, the keyboard and the
+ * scrollbar keep the browser's own scrolling.
  */
+
+/* how tightly the page follows: a lower number is slower and softer */
+const WHEEL = 6.5;
+const TOUCHPAD = 11;
+/* how far one turn of the wheel goes, compared with the browser */
+const DISTANCE = 0.85;
 
 let frame = null;
 let target = 0;
 let position = 0;
+let speed = 0; // pixels per second
+let pull = WHEEL;
 
 const reduced = () =>
   window.matchMedia &&
@@ -46,34 +55,39 @@ function scrollsInside(element) {
 let wheeling = false;
 
 function onWheel(event) {
-  const lines = event.deltaMode === 1;
-  const delta = lines ? event.deltaY * 40 : event.deltaY;
-  const trackpad = !lines && Math.abs(delta) < 50;
   if (
     event.defaultPrevented ||
     event.ctrlKey ||
     event.shiftKey ||
-    event.deltaMode === 2 ||
-    trackpad ||
+    Math.abs(event.deltaX) > Math.abs(event.deltaY) ||
     scrollsInside(event.target)
   ) {
-    stop();
-    wheeling = false;
     return;
   }
-
   event.preventDefault();
+
+  // the wheel can report pixels, lines or whole pages
+  const unit = [1, 40, window.innerHeight * 0.9][event.deltaMode];
+  const delta = event.deltaY * unit * DISTANCE;
+  pull = event.deltaMode === 0 && Math.abs(event.deltaY) < 50 ? TOUCHPAD : WHEEL;
   if (!wheeling || frame === null) {
     position = window.pageYOffset;
     target = position;
+    speed = 0;
   }
-  target = Math.max(0, Math.min(target + delta, limit()));
-  if (wheeling && frame !== null) return; // already gliding: it will follow the new target
+  target = Math.max(0, Math.min(limit(), target + delta));
+  if (wheeling && frame !== null) return;
 
   wheeling = true;
   run((elapsed) => {
-    position += (target - position) * (1 - Math.exp(-elapsed / 110));
-    const done = Math.abs(target - position) < 0.5;
+    // a spring that never overshoots: it speeds up and slows down softly
+    const t = elapsed / 1000;
+    const gap = position - target;
+    const push = (speed + pull * gap) * t;
+    const fade = Math.exp(-pull * t);
+    position = target + (gap + push) * fade;
+    speed = (speed - pull * push) * fade;
+    const done = Math.abs(target - position) < 0.5 && Math.abs(speed) < 10;
     if (done) position = target;
     window.scrollTo(0, position);
     if (done) wheeling = false;
@@ -99,7 +113,7 @@ export function scrollToElement(element) {
     return;
   }
   const start = window.pageYOffset;
-  const duration = Math.min(1300, 600 + Math.abs(top() - start) * 0.18);
+  const duration = Math.min(2000, 900 + Math.abs(top() - start) * 0.25);
   let time = 0;
   run((elapsed) => {
     time = Math.min(time + elapsed / duration, 1);

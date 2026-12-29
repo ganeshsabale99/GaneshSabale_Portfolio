@@ -1,4 +1,5 @@
 import React from "react";
+import SettingsButton from "../../components/SettingsButton/SettingsButton";
 import {
   colorList,
   colorContainerData,
@@ -15,18 +16,8 @@ export default function ColorContainer() {
 
   return (
     <section className="color-container" id="color-container">
-      <span className="custom-span" id="color-toggler">
-        <i
-          style={{
-            top: "50%",
-            fontSize: "22px",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            position: "absolute",
-          }}
-          className={colorContainerData.fontIcon}
-        ></i>
-      </span>
+      {/* on phones the button in the top bar takes over */}
+      <SettingsButton className="color-toggler--side" />
       <p>{colorContainerData.paragraphOne}</p>
       <ul className="color-list-style" id="color-list">
         {colors}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import NavbarLinks from "../../components/Navbar/NavbarLinks/NavbarLinks";
 import NavbarIcon from "../../components/Navbar/NavbarIcon/NavbarIcon";
+import SettingsButton from "../../components/SettingsButton/SettingsButton";
 import NavbarLogo from "../../components/Navbar/NavbarLogo/NavbarLogo";
 import { navbarLinks, logoData } from "../../portfolioData";
 import "./HeaderContainer.css";
@@ -56,6 +57,8 @@ export default function HeaderContainer() {
       <nav className="navbar navbar-expand-md navbar-dark" id="navbar">
         <div className="container">
           {logoDetails}
+          {/* colour settings, phones only */}
+          <SettingsButton className="color-toggler--bar" />
           {/* hamburger icon */}
           <NavbarIcon />
           <div

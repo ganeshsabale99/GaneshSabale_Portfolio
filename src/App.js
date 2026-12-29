@@ -10,6 +10,7 @@ import { main } from "./main";
 import revealCards from "./revealCards";
 import smoothScroll from "./smoothScroll";
 import Main from "./containers/Main";
+import Cursor from "./components/Cursor/Cursor";
 
 // import { main } from "./main";
 
@@ -24,6 +25,7 @@ class App extends React.Component {
     return (
       <>
         <Main />
+        <Cursor />
       </>
     );
   }

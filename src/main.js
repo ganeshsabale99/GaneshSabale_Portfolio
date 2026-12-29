@@ -79,11 +79,18 @@ export function main() {
   });
 
   /* side icon */
-  document
-    .getElementById("color-toggler")
-    .addEventListener("click", function () {
-      document.getElementById("color-container").classList.toggle("show");
-    });
+  const showColors = (open) => {
+    $("#color-container").toggleClass("show", open);
+    $(".color-toggler").attr("aria-expanded", String(open));
+  };
+  $(".color-toggler").on("click", function () {
+    showColors(!$("#color-container").hasClass("show"));
+    $("#navbarSupportedContent.show").collapse("hide");
+  });
+  // a touch or click anywhere else closes the panel
+  $(document).on("pointerdown", function (e) {
+    if (!$(e.target).closest("#color-container, .color-toggler").length) showColors(false);
+  });
 
   // scroll spy
   $("body").scrollspy({
