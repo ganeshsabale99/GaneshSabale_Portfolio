@@ -1,4 +1,84 @@
 .navbar {
-  border-bottom: 1px solid rgba(95, 120, 184, 0.35);
-  background-color: rgba(3, 11, 42, 0.94);
+  padding: 14px 0;
+  border-bottom: 1px solid transparent;
+  transition: padding 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* clear at the top of the page, dark glass once the page moves under it */
+.header--scrolled .navbar {
+  padding: 8px 0;
+  border-color: rgba(150, 185, 255, 0.18);
+  background-color: rgba(4, 12, 44, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+.header__progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0b5cff, var(--main-color));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* menu button: three bars that turn into a cross */
+.navbar .menu-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(150, 185, 255, 0.35);
+  border-radius: 12px;
+  background-color: rgba(28, 46, 104, 0.45);
+}
+
+.menu-button span {
+  width: 20px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #ffffff;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-button span + span {
+  margin-top: 5px;
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-button[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.menu-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .navbar .menu-button {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar-collapse .navbar-nav {
+    margin-top: 12px;
+    padding: 10px;
+    border: 1px solid rgba(150, 185, 255, 0.24);
+    border-radius: 18px;
+    background-color: #071445;
+  }
 }

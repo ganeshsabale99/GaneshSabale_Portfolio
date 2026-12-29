@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import NavbarLinks from "../../components/Navbar/NavbarLinks/NavbarLinks";
 import NavbarIcon from "../../components/Navbar/NavbarIcon/NavbarIcon";
 import NavbarLogo from "../../components/Navbar/NavbarLogo/NavbarLogo";
@@ -6,6 +6,27 @@ import { navbarLinks, logoData } from "../../portfolioData";
 import "./HeaderContainer.css";
 
 export default function HeaderContainer() {
+  const [scrolled, setScrolled] = useState(false);
+  const progress = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const page = document.documentElement;
+      const length = page.scrollHeight - window.innerHeight;
+      setScrolled(window.pageYOffset > 20);
+      progress.current.style.transform = `scaleX(${
+        length > 0 ? Math.min(window.pageYOffset / length, 1) : 0
+      })`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const navbar_anchor = navbarLinks.map((item) => {
     return (
       <NavbarLinks
@@ -28,21 +49,24 @@ export default function HeaderContainer() {
   });
 
   return (
-    <header className="header  fixed-top w-100">
+    <header
+      className={`header fixed-top w-100 ${scrolled ? "header--scrolled" : ""}`}
+    >
       {/* <!-- Navigation bar   fixed-top --> */}
-      <nav className="navbar navbar-expand-md navbar-dark  py-3" id="navbar">
+      <nav className="navbar navbar-expand-md navbar-dark" id="navbar">
         <div className="container">
           {logoDetails}
           {/* hamburger icon */}
           <NavbarIcon />
           <div
-            className="collapse navbar-collapse mt-3 mt-sm-0"
+            className="collapse navbar-collapse"
             id="navbarSupportedContent"
           >
-            <ul className="navbar-nav ml-auto text-center">{navbar_anchor}</ul>
+            <ul className="navbar-nav ml-auto">{navbar_anchor}</ul>
           </div>
         </div>
       </nav>
+      <span className="header__progress" ref={progress} aria-hidden="true"></span>
     </header>
   );
 }

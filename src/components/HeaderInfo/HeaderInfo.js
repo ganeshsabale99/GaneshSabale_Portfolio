@@ -10,16 +10,18 @@ import { footerSocialData } from "../../portfolioData";
 export default function HeaderInfo(props) {
   return (
     <div className="hero-info">
-      <div className="hero-info__photo">
-        <img src={props.imgURL} alt={`${props.firstName} ${props.lastName}`} />
-        <span className="hero-info__status" />
+      <div className="hero-info__intro">
+        <div className="hero-info__photo">
+          <img src={props.imgURL} alt={`${props.firstName} ${props.lastName}`} />
+          <span className="hero-info__status" />
+        </div>
+        <p className="hero-info__greeting">
+          Hi, I’m{" "}
+          <span className="hero-info__wave" role="img" aria-label="waving hand">
+            👋
+          </span>
+        </p>
       </div>
-      <p className="hero-info__greeting">
-        Hi, I’m{" "}
-        <span className="hero-info__wave" role="img" aria-label="waving hand">
-          👋
-        </span>
-      </p>
       <h1 className="hero-info__name">
         {props.firstName} <span>{props.lastName}</span>
       </h1>
@@ -43,7 +45,7 @@ export default function HeaderInfo(props) {
         <a
           className="hero-info__button hero-info__button--main"
           href={props.resumeLink}
-          download
+          download={props.resumeFileName}
         >
           <i className={props.fontIcon}></i> {props.AnchorText}
         </a>

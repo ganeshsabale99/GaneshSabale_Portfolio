@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { contactData, footerSocialData } from "../../portfolioData";
+import ContactForm from "../../components/ContactForm/ContactForm";
 import "./ContactContainer.css";
 
 export default function ContactContainer() {
@@ -28,44 +29,49 @@ export default function ContactContainer() {
           {contactData.contactText}
         </h2>
         <p className="mb-4">{contactData.intro}</p>
-        <div className="contact__cards">
-          {footerSocialData.map((item) => {
-            const newTab = item.socialURL.startsWith("http");
-            return (
+        <div className="contact__columns">
+          <div>
+            <div className="contact__cards">
+              {footerSocialData.map((item) => {
+                const newTab = item.socialURL.startsWith("http");
+                return (
+                  <a
+                    key={item.id}
+                    className="site-card glass contact__card"
+                    href={item.socialURL}
+                    target={newTab ? "_blank" : undefined}
+                    rel={newTab ? "noopener noreferrer" : undefined}
+                  >
+                    <span className="glass__light" aria-hidden="true"></span>
+                    <span className="site-badge">
+                      <i className={item.socialImg}></i>
+                    </span>
+                    <span className="contact__text">
+                      <span className="contact__label">{item.socialName}</span>
+                      <span className="contact__value">{item.display}</span>
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+            <div className="site-buttons">
               <a
-                key={item.id}
-                className="site-card glass contact__card"
-                href={item.socialURL}
-                target={newTab ? "_blank" : undefined}
-                rel={newTab ? "noopener noreferrer" : undefined}
+                className="site-button"
+                href={`mailto:${contactData.email}`}
               >
-                <span className="glass__light" aria-hidden="true"></span>
-                <span className="site-badge">
-                  <i className={item.socialImg}></i>
-                </span>
-                <span className="contact__text">
-                  <span className="contact__label">{item.socialName}</span>
-                  <span className="contact__value">{item.display}</span>
-                </span>
+                <i className="fas fa-paper-plane"></i> Email Me
               </a>
-            );
-          })}
-        </div>
-        <div className="site-buttons">
-          <a
-            className="site-button site-button--main"
-            href={`mailto:${contactData.email}`}
-          >
-            <i className="fas fa-paper-plane"></i> Email Me
-          </a>
-          {navigator.clipboard && (
-            <button type="button" className="site-button" onClick={copyEmail}>
-              <i className="fas fa-copy"></i>{" "}
-              <span aria-live="polite">
-                {copied ? contactData.copiedText : contactData.copyText}
-              </span>
-            </button>
-          )}
+              {navigator.clipboard && (
+                <button type="button" className="site-button" onClick={copyEmail}>
+                  <i className="fas fa-copy"></i>{" "}
+                  <span aria-live="polite">
+                    {copied ? contactData.copiedText : contactData.copyText}
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+          <ContactForm />
         </div>
       </div>
     </section>

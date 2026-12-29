@@ -1,11 +1,91 @@
-.navbar .nav-link:hover .custom__underline::before {
-  width: 100%;
-  color: var(--main-color, #2ecc71);
-  transition: width 0.3s ease, color 0.3s ease;
-}
 .navbar-dark .navbar-nav .nav-link {
+  position: relative;
+  margin-left: 6px;
+  padding: 9px 16px;
+  border-radius: 12px;
   color: var(--text-color, #d5def7);
+  font-size: 17px;
+  font-weight: 500;
+  transition: color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  background-color: rgba(120, 170, 255, 0.12);
+  color: #ffffff;
+}
+
 .navbar-dark .navbar-nav .nav-link.active {
   color: var(--main-color, #3fbcff);
+}
+
+.navbar-nav .nav-link::after {
+  position: absolute;
+  right: 16px;
+  bottom: 3px;
+  left: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--main-color, #3fbcff);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  content: "";
+}
+
+.navbar-nav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-dark .navbar-nav .nav-link--button,
+.navbar-dark .navbar-nav .nav-link--button.active,
+.navbar-dark .navbar-nav .nav-link--button:hover {
+  margin-left: 14px;
+  padding-right: 20px;
+  padding-left: 20px;
+  background: var(--button-gradient);
+  color: #ffffff;
+}
+
+.navbar-nav .nav-link--button:hover,
+.navbar-nav .nav-link--button.active {
+  box-shadow: var(--glow);
+}
+
+.navbar-nav .nav-link--button::after {
+  display: none;
+}
+
+.navbar .nav-link:focus-visible,
+.navbar .logo:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .navbar-dark .navbar-nav .nav-link,
+  .navbar-dark .navbar-nav .nav-link--button {
+    margin: 0 !important;
+    padding: 12px 16px;
+  }
+  .navbar-dark .navbar-nav .nav-link.active {
+    background-color: rgba(120, 170, 255, 0.12);
+  }
+  .navbar-nav .nav-link::after {
+    display: none;
+  }
+  .navbar-dark .navbar-nav .nav-link--button {
+    margin-top: 6px !important;
+    text-align: center;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar-dark .navbar-nav .nav-link {
+    margin-left: 0;
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+  .navbar-nav .nav-link::after {
+    right: 11px;
+    left: 11px;
+  }
 }

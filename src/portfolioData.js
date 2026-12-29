@@ -20,6 +20,7 @@ const colorList = [
 ];
 
 const navbarLinks = [
+  { id: 0, navigateTo: "#home", label__span__title: "Home" },
   { id: 1, navigateTo: "#about", label__span__title: "About" },
   { id: 2, navigateTo: "#skills", label__span__title: "Skills" },
   { id: 3, navigateTo: "#projects", label__span__title: "Projects" },
@@ -44,6 +45,7 @@ const headerInfo = {
   summary:
     "I build scalable, user-centric web applications with modern technologies, turning ideas into real, impactful products.",
   resumeLink: require("./download/GaneshSabale_Resume.pdf"),
+  resumeFileName: "GaneshSabale_Resume.pdf",
   fontIcon: "fas fa-download",
   AnchorText: "Download Resume",
   projectsLink: "#projects",
@@ -91,7 +93,7 @@ const projectsData = [
     id: 1,
     liveDemo: "https://splendid-belekoy-c6fd7a.netlify.app/",
     projectName: "Clone of NNNOW.com",
-    imgURL: require("./images/project1.png"),
+    imgURL: require("./images/project1.jpg"),
     liveDemoText: "Live Demo",
     category: "E-commerce",
     technologies: ["JavaScript", "HTML5", "CSS3", "Bootstrap"],
@@ -105,7 +107,7 @@ const projectsData = [
     id: 2,
     liveDemo: "https://bespoke-starburst-0ea0ed.netlify.app/",
     projectName: "Clone of SSENSE.com",
-    imgURL: require("./images/project2.png"),
+    imgURL: require("./images/project2.jpg"),
     liveDemoText: "Live Demo",
     category: "E-commerce · Team project",
     technologies: ["JavaScript", "HTML5", "CSS3", "Bootstrap"],
@@ -119,7 +121,7 @@ const projectsData = [
     id: 3,
     liveDemo: "https://resplendent-gaufre-b3e9ae.netlify.app/",
     projectName: "Clone of MODESENS.com",
-    imgURL: require("./images/project3.png"),
+    imgURL: require("./images/project3.jpg"),
     liveDemoText: "Live Demo",
     category: "E-commerce",
     technologies: ["JavaScript", "HTML5", "CSS3", "Bootstrap"],
@@ -353,15 +355,21 @@ const resumeData = {
 const contactData = {
   id: "contact",
   contactText: "Contact Me",
-  intro: "Have a job opening, a project, or a question? Email or call me.",
+  intro: "Have a job opening, a project, or a question? Send me a message.",
   copyText: "Copy email",
   copiedText: "Copied!",
   email: "sabaleganesh99@gmail.com",
-  submitButton: "Submit",
-  inputName: "Your name",
-  inputEmail: "Email",
-  inputSubject: "Subject",
-  textArea: "message",
+  form: {
+    title: "Send me a message",
+    name: "Your name",
+    email: "Your email",
+    subject: "Subject (optional)",
+    message: "Message",
+    send: "Send message",
+    sending: "Sending…",
+    sent: "Thank you! Your message has been sent.",
+    failed: "Sorry, your message could not be sent. Please email me at",
+  },
 };
 
 const FooterData = {

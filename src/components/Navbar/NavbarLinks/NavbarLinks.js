@@ -11,21 +11,18 @@ export default function NavbarLinks(props) {
     <>
       <li
         id={props.label__span__title}
-        className="text-capitalize font-font-weight-light nav-item"
+        className="text-capitalize nav-item"
         data-target=".navbar-collapse.show"
         data-toggle="collapse"
       >
         <a
           href={props.navigateTo}
           aria-label={props.label__span__title}
-          className="nav-link position-relative  my-2 my-sm-0"
+          className={`nav-link ${
+            props.navigateTo === "#contact" ? "nav-link--button" : ""
+          }`}
         >
-          <span
-            data-title={props.label__span__title}
-            className="custom__underline"
-          >
-            {props.label__span__title}
-          </span>
+          {props.label__span__title}
         </a>
       </li>
     </>

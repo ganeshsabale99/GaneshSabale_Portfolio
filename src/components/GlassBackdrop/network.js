@@ -15,7 +15,8 @@ const RINGS = [
 ];
 
 const canvases = new Set();
-const mouse = { x: 0, y: 0, active: false };
+/* x, y glide after the real mouse at toX, toY; power fades from 0 to 1 */
+const mouse = { x: 0, y: 0, toX: 0, toY: 0, active: false, power: 0 };
 let width = 0;
 let height = 0;
 let points = [];
@@ -39,7 +40,7 @@ function createScene() {
     vx: between(-14, 14),
     vy: between(-14, 14),
     radius: between(1, 2.4),
-    alpha: between(0.45, 0.95),
+    alpha: between(0.3, 0.7),
   }));
   symbols = Array.from({ length: phone ? 4 : 10 }, (_, i) => ({
     text: SYMBOLS[i % SYMBOLS.length],
@@ -73,6 +74,11 @@ function findLinks() {
 
 function move(seconds) {
   time += seconds;
+
+  const glide = 1 - Math.exp(-seconds * 9);
+  mouse.x += (mouse.toX - mouse.x) * glide;
+  mouse.y += (mouse.toY - mouse.y) * glide;
+  mouse.power += ((mouse.active ? 1 : 0) - mouse.power) * (1 - Math.exp(-seconds * 4));
 
   points.forEach((point) => {
     point.x += point.vx * seconds;
@@ -162,14 +168,16 @@ function draw(ctx) {
   });
 
   links.forEach(({ from, to, strength }) => {
-    line(ctx, from, to, `rgba(95, 170, 255, ${strength * 0.34})`);
+    line(ctx, from, to, `rgba(95, 170, 255, ${strength * 0.28})`);
   });
 
-  if (mouse.active) {
+  if (mouse.power > 0.01) {
     points.forEach((point) => {
       const near =
         1 - Math.hypot(point.x - mouse.x, point.y - mouse.y) / MOUSE_DISTANCE;
-      if (near > 0) line(ctx, point, mouse, `rgba(120, 215, 255, ${near * 0.6})`);
+      if (near > 0) line(ctx, point, mouse, `rgba(120, 215, 255, ${
+        near * 0.6 * mouse.power
+      })`);
     });
   }
 
@@ -231,8 +239,12 @@ function resize() {
 
 function onPointerMove(event) {
   if (event.pointerType !== "mouse") return;
-  mouse.x = event.clientX;
-  mouse.y = event.clientY;
+  mouse.toX = event.clientX;
+  mouse.toY = event.clientY;
+  if (mouse.power < 0.01) {
+    mouse.x = mouse.toX;
+    mouse.y = mouse.toY;
+  }
   mouse.active = true;
 }
 

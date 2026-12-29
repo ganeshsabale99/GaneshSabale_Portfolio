@@ -3,7 +3,7 @@ import React from "react";
 export default function NavbarIcon() {
   return (
     <button
-      className="navbar-toggler"
+      className="menu-button collapsed"
       type="button"
       data-toggle="collapse"
       data-target="#navbarSupportedContent"
@@ -11,7 +11,9 @@ export default function NavbarIcon() {
       aria-expanded="false"
       aria-label="Toggle navigation"
     >
-      <span className="navbar-toggler-icon"></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
   );
 }

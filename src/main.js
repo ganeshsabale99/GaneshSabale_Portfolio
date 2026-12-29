@@ -1,4 +1,5 @@
 import $ from "jquery";
+import { scrollToElement } from "./smoothScroll";
 export function main() {
   let list;
 
@@ -90,26 +91,14 @@ export function main() {
   });
 
   // Add smooth scrolling
-  $("#navbar a").on("click", function (e) {
+  $("#navbar a, .hero-info__actions a").on("click", function (e) {
     // Check for a hash value
     if (this.hash !== "") {
       // Prevent default behavior
       e.preventDefault();
 
-      // Store hash
-      const hash = this.hash;
-
-      // Animate smooth scroll
-      $("html, body").animate(
-        {
-          scrollTop: $(hash).offset().top,
-        },
-        900,
-        function () {
-          // Add hash to URL after scroll
-          window.location.hash = hash;
-        }
-      );
+      scrollToElement($(this.hash)[0]);
+      window.history.pushState(null, "", this.hash);
     }
   });
 }

@@ -1,6 +1,28 @@
-.navbar .logo span {
-  color: var(--main-color, #2ecc71);
-}
-.navbar-dark .navbar-brand {
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
   color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.logo__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-right: 12px;
+  border-radius: 12px;
+  background: var(--button-gradient);
+  box-shadow: 0 0 18px rgba(20, 110, 255, 0.5);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.logo__name > span {
+  color: var(--main-color, #3fbcff);
 }

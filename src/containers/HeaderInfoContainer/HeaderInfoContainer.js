@@ -10,7 +10,7 @@ import "./HeaderInfoContainer.css";
 
 export default function HeaderInfoContainer() {
   return (
-    <section className="hero">
+    <section className="hero" id="home">
       <GlassBackdrop />
       <div className="hero__inner">
         <HeaderInfo {...headerInfo} />

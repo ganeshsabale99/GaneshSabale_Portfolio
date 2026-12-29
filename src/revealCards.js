@@ -1,4 +1,4 @@
-/* Cards rise into place the first time they are scrolled into view. */
+/* Headings, texts and cards rise into place the first time they are scrolled into view. */
 export default function revealCards() {
   if (
     !window.IntersectionObserver ||
@@ -19,12 +19,17 @@ export default function revealCards() {
         setTimeout(() => {
           target.classList.remove("reveal", "reveal--in");
           target.style.transitionDelay = "";
-        }, 800 + index * 80);
+        }, 1000 + index * 80);
       });
   });
 
-  document.querySelectorAll(".glass").forEach((card) => {
-    card.classList.add("reveal");
-    observer.observe(card);
+  const blocks = Array.from(
+    document.querySelectorAll("main .container > *")
+  ).filter((block) => !block.querySelector(".glass"));
+  const cards = Array.from(document.querySelectorAll(".glass"));
+
+  blocks.concat(cards).forEach((item) => {
+    item.classList.add("reveal");
+    observer.observe(item);
   });
 }
