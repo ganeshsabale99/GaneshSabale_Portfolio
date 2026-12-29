@@ -30,7 +30,7 @@ precision highp float;
 varying vec2 at;
 uniform sampler2D picture, code, lamp;
 uniform mat3 toScreen;
-uniform float time, blink, typing;
+uniform float time, blink, typing, down;
 uniform vec2 look;
 
 float blob(vec2 p, vec2 center, vec2 radius, float inner, float outer) {
@@ -40,27 +40,44 @@ vec3 pictureAt(vec2 p) {
   return texture2D(picture, p / vec2(${WIDTH}.0, ${HEIGHT}.0)).rgb;
 }
 
-/* Lowers an eyelid. "p" is in unbent artwork space. */
+/*
+ * Bends the head towards the laptop; "down" runs from 0 to 1. The whole head
+ * moves as one piece and only the neck gives way, so his face stays the same.
+ */
+vec2 lookDown(vec2 p) {
+  float head = down * blob(p, vec2(420.0, 212.0), vec2(88.0, 100.0), 1.0, 1.55);
+  vec2 neck = vec2(405.0, 312.0);
+  float tilt = 0.12 * head;
+  vec2 r = p - vec2(5.0, 10.0) * head - neck;
+  return neck + vec2(r.x * cos(tilt) + r.y * sin(tilt), r.y * cos(tilt) - r.x * sin(tilt));
+}
+
+/* Rolls an eyeball down and lowers its lid. "p" is in unbent artwork space. */
 vec3 eye(vec3 color, vec2 p, vec2 center, vec2 size) {
   vec2 d = (p - center) / size;
   if (abs(d.x) >= 1.0) return color;
   float curve = 1.0 - d.x * d.x;
   float top = center.y - size.y * curve;
   float bottom = center.y + size.y * 0.8 * curve;
-  float lid = mix(top, bottom, blink);
+  // looking down lowers the lid a little; a blink closes it from there
+  float closed = mix(0.3 * down, 1.0, blink);
+  float lid = mix(top, bottom, closed);
+  float ball = smoothstep(top, top + 1.5, p.y) * (1.0 - smoothstep(bottom - 1.0, bottom + 0.6, p.y));
+  ball *= down * (1.0 - smoothstep(0.75, 1.0, abs(d.x)));
+  color = mix(color, pictureAt(p - vec2(1.4, 2.4) * ball), step(0.001, ball));
   float inside = smoothstep(top - 2.6, top + 0.8, p.y) * (1.0 - smoothstep(lid - 0.6, lid + 0.6, p.y));
   inside *= smoothstep(1.0, 0.8, abs(d.x));
   // skin tone from the cheek, shaded like the eye socket: darkest in the crease
-  float down = clamp((p.y - top) / (bottom - top), 0.0, 1.0);
+  float depth = clamp((p.y - top) / (bottom - top), 0.0, 1.0);
   vec3 skin = pictureAt(vec2(p.x, center.y + size.y + 7.0));
-  skin *= mix(vec3(0.74, 0.66, 0.64), vec3(0.88, 0.83, 0.81), smoothstep(0.0, 0.7, down));
-  color = mix(color, skin, inside * smoothstep(0.02, 0.2, blink));
+  skin *= mix(vec3(0.74, 0.66, 0.64), vec3(0.88, 0.83, 0.81), smoothstep(0.0, 0.7, depth));
+  color = mix(color, skin, inside * smoothstep(0.02, 0.2, closed));
   float lash = 1.0 - smoothstep(0.2, 1.7, abs(p.y - lid));
-  return mix(color, vec3(0.16, 0.09, 0.08), lash * 0.85 * smoothstep(0.1, 0.5, blink) * smoothstep(0.0, 0.4, curve));
+  return mix(color, vec3(0.16, 0.09, 0.08), lash * 0.85 * smoothstep(0.1, 0.5, closed) * smoothstep(0.0, 0.4, curve));
 }
 
 void main() {
-  vec2 p = at;
+  vec2 p = lookDown(at);
 
   // head: turns towards the visitor's pointer around the neck
   float head = blob(p, vec2(415.0, 204.0), vec2(88.0, 100.0), 0.72, 1.45);
@@ -196,11 +213,16 @@ export default function animateScene(canvas, image, reduced) {
     blink: uniform("blink"),
     typing: uniform("typing"),
     look: uniform("look"),
+    down: uniform("down"),
   };
 
   let time = 0;
   let typing = 0;
   let nextBlink = 2;
+  // he looks ahead for 5 to 10 seconds, then at his laptop for 4, and so on
+  let atLaptop = false;
+  let nextGlance = 5;
+  let down = 0;
   const look = { x: 0, y: 0 };
   const pointer = { x: 0, y: 0, seen: -10 };
 
@@ -210,7 +232,13 @@ export default function animateScene(canvas, image, reduced) {
     if (code.changed) uploadCode();
     const ease = 1 - Math.exp(-4 * dt);
     typing += ((code.typing ? 1 : 0) - typing) * ease * 2;
-    const watching = time - pointer.seen < 3;
+    if (time > nextGlance) {
+      atLaptop = !atLaptop;
+      nextGlance = time + (atLaptop ? 4 : 5 + Math.random() * 5);
+      nextBlink = time + 0.15; // people blink when they move their eyes
+    }
+    down = Math.max(0, Math.min(1, down + (atLaptop ? dt : -dt) / 0.9));
+    const watching = !atLaptop && time - pointer.seen < 3;
     look.x += ((watching ? pointer.x : 0) - look.x) * ease;
     look.y += ((watching ? pointer.y : 0) - look.y) * ease;
     if (time > nextBlink + 0.2) nextBlink = time + 2.2 + Math.random() * 3;
@@ -220,6 +248,7 @@ export default function animateScene(canvas, image, reduced) {
     gl.uniform1f(set.blink, reduced ? 0 : blink);
     gl.uniform1f(set.typing, typing);
     gl.uniform2f(set.look, look.x, look.y);
+    gl.uniform1f(set.down, down * down * (3 - 2 * down));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
