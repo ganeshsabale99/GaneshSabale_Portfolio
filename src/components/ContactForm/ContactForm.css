@@ -15,16 +15,25 @@
   gap: 0 16px;
 }
 
-.contact-form label {
-  display: block;
+.contact-form__field {
   margin: 0 0 16px;
+}
+
+.contact-form__field label {
+  display: block;
+  margin: 0;
   color: #d5def7;
   font-size: 16px;
   font-weight: 500;
 }
 
-.contact-form label input,
-.contact-form label textarea {
+.contact-form__label--required::after {
+  content: " *";
+  color: #ffc2b8;
+}
+
+.contact-form__field input,
+.contact-form__field textarea {
   display: block;
   width: 100%;
   margin-top: 6px;
@@ -42,8 +51,18 @@
   resize: vertical;
 }
 
-.contact-form label input:focus,
-.contact-form label textarea:focus {
+.contact-form__field [aria-invalid="true"] {
+  border-color: #ff8f7d;
+}
+
+.contact-form__error {
+  margin: 6px 0 0;
+  color: #ffc2b8;
+  font-size: 15px;
+}
+
+.contact-form__field input:focus,
+.contact-form__field textarea:focus {
   border-color: var(--main-color);
   outline: none;
   box-shadow: 0 0 0 3px rgba(63, 188, 255, 0.25);

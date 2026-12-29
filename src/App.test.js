@@ -64,11 +64,35 @@ describe("contact form", () => {
     await wait(() =>
       expect(contact.getByRole("status")).toHaveTextContent("Thank you")
     );
-    const sent = new URLSearchParams(global.fetch.mock.calls[0][1].body);
-    expect(sent.get("form-name")).toBe("contact__main");
-    expect(sent.get("Email")).toBe("asha@example.com");
-    expect(sent.get("message")).toBe("Hello & welcome");
+    const [url, options] = global.fetch.mock.calls[0];
+    expect(url).toBe("/.netlify/functions/contact");
+    expect(JSON.parse(options.body)).toEqual({
+      website: "",
+      name: "Asha",
+      email: "asha@example.com",
+      subject: "",
+      message: "Hello & welcome",
+    });
     expect(contact.getByLabelText("Message")).toHaveValue("");
+  });
+
+  test("asks for the name, email and message", async () => {
+    global.fetch = jest.fn(() => Promise.resolve({ ok: true }));
+    render(<App />);
+    const contact = section("contact");
+    const form = document.querySelector(".contact-form");
+    fireEvent.submit(form);
+    expect(contact.getByText("Please enter your name")).toBeInTheDocument();
+    expect(contact.getByText("Please enter your email")).toBeInTheDocument();
+    expect(contact.getByText("Please enter a message")).toBeInTheDocument();
+    expect(contact.getByLabelText("Your name")).toHaveFocus();
+
+    fireEvent.change(contact.getByLabelText("Your name"), { target: { value: "Asha" } });
+    expect(contact.queryByText("Please enter your name")).toBeNull();
+    fireEvent.change(contact.getByLabelText("Your email"), { target: { value: "asha@" } });
+    expect(contact.getByText(/enter a valid email/)).toBeInTheDocument();
+    fireEvent.submit(form);
+    expect(global.fetch).not.toHaveBeenCalled();
   });
 
   test("keeps the message and offers email when sending fails", async () => {
