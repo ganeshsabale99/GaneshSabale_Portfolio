@@ -40,6 +40,7 @@ exports.handler = async (event) => {
   if (data.website) return reply(200, { ok: true });
   const { email, message } = result.data;
   const name = oneLine(result.data.name);
+  const phone = oneLine(result.data.phone || "");
   const subject = oneLine(result.data.subject || "");
 
   const user = process.env.GMAIL_USER;
@@ -65,7 +66,14 @@ exports.handler = async (event) => {
       // pressing Reply in Gmail answers the visitor
       replyTo: { name, address: email },
       subject: `Portfolio: ${subject || `message from ${name}`}`,
-      text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject || "-"}\n\n${message}\n`,
+      text: [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Mobile: ${phone || "not given"}`,
+        `Subject: ${subject || "not given"}`,
+        "",
+        message,
+      ].join("\n"),
     });
     return reply(200, { ok: true });
   } catch (error) {

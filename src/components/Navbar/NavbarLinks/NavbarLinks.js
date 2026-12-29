@@ -12,8 +12,6 @@ export default function NavbarLinks(props) {
       <li
         id={props.label__span__title}
         className="text-capitalize nav-item"
-        data-target=".navbar-collapse.show"
-        data-toggle="collapse"
       >
         <a
           href={props.navigateTo}

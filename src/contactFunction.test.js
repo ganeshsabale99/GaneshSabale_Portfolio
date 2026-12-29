@@ -3,7 +3,7 @@ import { handler } from "../netlify/functions/contact";
 
 jest.mock("nodemailer", () => ({ createTransport: jest.fn() }));
 
-const message = { name: "Asha", email: "asha@example.com", subject: "Job", message: "Hello" };
+const message = { name: "Asha", email: "asha@example.com", phone: "+91 98765 43210", subject: "Job", message: "Hello" };
 const post = (data) =>
   handler({
     httpMethod: "POST",
@@ -28,7 +28,16 @@ test("emails the owner, and Reply goes to the visitor", async () => {
   expect(mail.to).toBe("owner@example.com");
   expect(mail.replyTo).toEqual({ name: "Asha", address: "asha@example.com" });
   expect(mail.subject).toBe("Portfolio: Job");
-  expect(mail.text).toContain("Hello");
+  expect(mail.text).toBe(
+    "Name: Asha\nEmail: asha@example.com\nMobile: +91 98765 43210\nSubject: Job\n\nHello"
+  );
+});
+
+test("the mobile number and subject may be left out", async () => {
+  expect((await post({ ...message, phone: "", subject: "" })).statusCode).toBe(200);
+  const mail = sendMail.mock.calls[0][0];
+  expect(mail.subject).toBe("Portfolio: message from Asha");
+  expect(mail.text).toContain("Mobile: not given");
 });
 
 test("refuses bad messages", async () => {
@@ -38,6 +47,8 @@ test("refuses bad messages", async () => {
     { ...message, email: "asha" },
     { ...message, email: "a@example.com, b@example.com" },
     { ...message, message: "x".repeat(5001) },
+    { ...message, phone: "12345" },
+    { ...message, phone: "call me" },
     { ...message, name: { a: 1 } },
     null,
   ];

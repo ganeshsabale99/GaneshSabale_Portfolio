@@ -363,6 +363,7 @@ const contactData = {
     title: "Send me a message",
     name: "Your name",
     email: "Your email",
+    phone: "Mobile number (optional)",
     subject: "Subject (optional)",
     message: "Message",
     send: "Send message",

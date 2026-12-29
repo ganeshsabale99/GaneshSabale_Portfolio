@@ -70,6 +70,7 @@ describe("contact form", () => {
       website: "",
       name: "Asha",
       email: "asha@example.com",
+      phone: "",
       subject: "",
       message: "Hello & welcome",
     });

@@ -90,6 +90,16 @@ export function main() {
     target: "#navbar",
   });
 
+  // on phones, choosing a link closes the menu, even while it is still opening
+  $("#navbar a").on("click", function () {
+    const menu = $("#navbarSupportedContent");
+    if (menu.hasClass("show")) {
+      menu.collapse("hide");
+    } else if (menu.hasClass("collapsing") && $(".menu-button").attr("aria-expanded") === "true") {
+      menu.one("shown.bs.collapse", () => menu.collapse("hide"));
+    }
+  });
+
   // Add smooth scrolling
   $("#navbar a, .hero-info__actions a").on("click", function (e) {
     // Check for a hash value

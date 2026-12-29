@@ -108,7 +108,10 @@ export default function ContactForm() {
         <Field name="name" label={form.name} error={errors.name} type="text" autoComplete="name" maxLength="100" defaultValue="" required />
         <Field name="email" label={form.email} error={errors.email} type="email" autoComplete="email" maxLength="200" defaultValue="" required />
       </div>
-      <Field name="subject" label={form.subject} error={errors.subject} type="text" maxLength="150" defaultValue="" />
+      <div className="contact-form__row">
+        <Field name="phone" label={form.phone} error={errors.phone} type="tel" autoComplete="tel" maxLength="30" defaultValue="" />
+        <Field name="subject" label={form.subject} error={errors.subject} type="text" maxLength="150" defaultValue="" />
+      </div>
       <Field name="message" label={form.message} error={errors.message} tag="textarea" rows="5" maxLength="5000" defaultValue="" required />
       <button
         type="submit"
