@@ -8,7 +8,7 @@
 .header--scrolled .navbar {
   padding: 8px 0;
   border-color: rgba(150, 185, 255, 0.18);
-  background-color: rgba(4, 12, 44, 0.72);
+  background-color: rgba(var(--bar), 0.78);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
@@ -35,7 +35,7 @@
   padding: 0;
   border: 1px solid rgba(150, 185, 255, 0.35);
   border-radius: 12px;
-  background-color: rgba(28, 46, 104, 0.45);
+  background-color: rgba(var(--raised), 0.4);
 }
 
 .menu-button span {
@@ -79,7 +79,7 @@
     padding: 10px;
     border: 1px solid rgba(150, 185, 255, 0.24);
     border-radius: 18px;
-    background-color: #071445;
+    background-color: var(--menu);
   }
 }
 

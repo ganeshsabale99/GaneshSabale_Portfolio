@@ -1,7 +1,7 @@
 .copyright {
   border-top: 1px solid rgba(95, 120, 184, 0.35);
-  background-color: #030b2a;
-  color: #a9b6da;
+  background-color: var(--page-deep);
+  color: #bac7ec;
 }
 .copyright .lead {
   font-size: 0.85rem;

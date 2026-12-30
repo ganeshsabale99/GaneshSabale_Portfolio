@@ -6,10 +6,12 @@ import {
   defaultColor,
 } from "../../portfolioData";
 import ColorComponent from "../../components/ColorsComponent/ColorsComponent";
+import { backgrounds, setBackground, useBackground } from "../../background";
 // importing CSS
 import "./ColorContainer.css";
 
 export default function ColorContainer() {
+  const background = useBackground();
   const colors = colorList.map((color) => {
     return <ColorComponent key={color.id} id={color.id} color={color.color} />;
   });
@@ -31,6 +33,21 @@ export default function ColorContainer() {
           data-color={defaultColor.defaultColor}
         ></li>
       </ul>
+      <hr />
+      <p id="background-title">{colorContainerData.paragraphThree}</p>
+      <div className="background-list" role="group" aria-labelledby="background-title">
+        {backgrounds.map(({ name, label, color }) => (
+          <button
+            key={name}
+            type="button"
+            aria-label={label}
+            title={label}
+            aria-pressed={name === background}
+            style={{ backgroundColor: color }}
+            onClick={() => setBackground(name)}
+          ></button>
+        ))}
+      </div>
     </section>
   );
 }

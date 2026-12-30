@@ -5,6 +5,7 @@ const colorContainerData = {
   fontIcon: "fas fa-cog",
   paragraphOne: `Choose your favorite color`,
   paragraphTwo: `default color`,
+  paragraphThree: `background`,
 };
 
 const defaultColor = {

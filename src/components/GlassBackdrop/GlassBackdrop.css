@@ -25,7 +25,7 @@
   right: 0;
   left: 0;
   height: 420px;
-  background: linear-gradient(#040d30, rgba(4, 13, 48, 0));
+  background: linear-gradient(var(--page-low), var(--page-low-clear));
 }
 
 .glass-backdrop__glow {
@@ -38,19 +38,19 @@
 .glass-backdrop__glow--blue {
   top: -20vh;
   left: -300px;
-  background: radial-gradient(closest-side, rgba(20, 110, 255, 0.42), rgba(20, 110, 255, 0));
+  background: radial-gradient(closest-side, rgba(var(--drift-one), 0.42), rgba(var(--drift-one), 0));
 }
 
 .glass-backdrop__glow--cyan {
   right: -320px;
   bottom: -25vh;
-  background: radial-gradient(closest-side, rgba(34, 190, 238, 0.3), rgba(34, 190, 238, 0));
+  background: radial-gradient(closest-side, rgba(var(--drift-two), 0.3), rgba(var(--drift-two), 0));
 }
 
 .glass-backdrop__glow--violet {
   top: 20vh;
   left: 30vw;
-  background: radial-gradient(closest-side, rgba(85, 80, 255, 0.28), rgba(85, 80, 255, 0));
+  background: radial-gradient(closest-side, rgba(var(--drift-three), 0.28), rgba(var(--drift-three), 0));
 }
 
 @media (prefers-reduced-motion: no-preference) {

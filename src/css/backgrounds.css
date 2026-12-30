@@ -1,0 +1,72 @@
+/*
+ * The background colours to choose from in the settings box (see background.js).
+ * Every one has its own picture, components/HeroScene/scene*.jpg, painted to
+ * match --page. The names with three numbers are used as rgba(var(--shade), 0.6).
+ */
+:root {
+  --page-deep: #0a1c4c;
+  --page-low: #0c2258;
+  --page-low-clear: rgba(12, 34, 88, 0);
+  --page: #0f2a6a;
+  --page-glow: #1450b8;
+  --page-glow-clear: rgba(20, 80, 184, 0);
+  --menu: #10296a;
+  --panel-border: #4d6bb8;
+  --shade: 8, 24, 72;
+  --bar: 11, 31, 82;
+  --raised: 52, 84, 168;
+  --drift-one: 20, 110, 255;
+  --drift-two: 34, 190, 238;
+  --drift-three: 85, 80, 255;
+}
+
+[data-background="purple"] {
+  --page-deep: #1f1450;
+  --page-low: #25185c;
+  --page-low-clear: rgba(37, 24, 92, 0);
+  --page: #2e1d70;
+  --page-glow: #6a35c8;
+  --page-glow-clear: rgba(106, 53, 200, 0);
+  --menu: #2c1c6c;
+  --panel-border: #7a5fc4;
+  --shade: 24, 14, 66;
+  --bar: 34, 21, 86;
+  --raised: 104, 78, 186;
+  --drift-one: 130, 70, 255;
+  --drift-two: 214, 80, 230;
+  --drift-three: 80, 90, 255;
+}
+
+[data-background="teal"] {
+  --page-deep: #06303a;
+  --page-low: #083844;
+  --page-low-clear: rgba(8, 56, 68, 0);
+  --page: #0b4553;
+  --page-glow: #128a96;
+  --page-glow-clear: rgba(18, 138, 150, 0);
+  --menu: #0a414f;
+  --panel-border: #3f8f9c;
+  --shade: 4, 36, 46;
+  --bar: 7, 48, 58;
+  --raised: 40, 122, 138;
+  --drift-one: 16, 140, 160;
+  --drift-two: 40, 170, 140;
+  --drift-three: 30, 100, 190;
+}
+
+[data-background="grey"] {
+  --page-deep: #1a1f2c;
+  --page-low: #1f2534;
+  --page-low-clear: rgba(31, 37, 52, 0);
+  --page: #262d3e;
+  --page-glow: #485a80;
+  --page-glow-clear: rgba(72, 90, 128, 0);
+  --menu: #252c3d;
+  --panel-border: #5d6b8a;
+  --shade: 17, 21, 32;
+  --bar: 28, 34, 48;
+  --raised: 88, 104, 142;
+  --drift-one: 70, 110, 190;
+  --drift-two: 70, 140, 170;
+  --drift-three: 90, 95, 160;
+}

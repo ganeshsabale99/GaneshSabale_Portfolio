@@ -12,7 +12,7 @@
   padding: 9px 13px;
   border: 1px solid rgba(150, 185, 255, 0.28);
   border-radius: 12px;
-  background-color: rgba(5, 15, 52, 0.55);
+  background-color: rgba(var(--shade), 0.55);
   color: #ffffff;
   font-size: 16px;
   white-space: nowrap;

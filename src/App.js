@@ -6,6 +6,7 @@ import "./App.css";
 import "./css/bootstrap.min.css";
 import "./css/normalize.css";
 import "./css/style.css";
+import "./css/backgrounds.css";
 import { main } from "./main";
 import revealCards from "./revealCards";
 import smoothScroll from "./smoothScroll";
