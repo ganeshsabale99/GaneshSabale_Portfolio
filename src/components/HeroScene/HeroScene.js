@@ -2,14 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import animateScene from "./animateScene";
 import TechIcon from "./TechIcon";
 import techIcons from "./techIcons";
+import sky from "./scene-sky.jpg";
 import blue from "./scene.jpg";
-import purple from "./scene-purple.jpg";
-import teal from "./scene-teal.jpg";
-import grey from "./scene-grey.jpg";
 import { useBackground } from "../../background";
 import "./HeroScene.css";
 
-const scenes = { blue, purple, teal, grey };
+export const pictures = { sky, blue };
 
 const prefersReducedMotion = () =>
   Boolean(
@@ -54,28 +52,32 @@ function Picture({ source }) {
   );
 }
 
-/* The developer at his desk, with his tech stack floating around him. */
+/* The developer at his desk, with a live code editor on his screen. */
 export default function HeroScene() {
-  const background = useBackground();
+  const dark = useBackground() === "blue";
 
   return (
     <div className="hero-scene">
       {/* a new key starts the animation again with the other picture */}
-      <Picture key={background} source={scenes[background]} />
-      <svg className="hero-scene__orbit" viewBox="0 0 1136 612" aria-hidden="true">
-        <path d="M80 330 Q 100 130 325 72 T 645 105" />
-      </svg>
-      {techIcons.map((icon) => (
-        <span
-          key={icon.name}
-          className={`hero-scene__chip hero-scene__chip--${icon.name
-            .toLowerCase()
-            .replace(".", "")}`}
-          aria-hidden="true"
-        >
-          <TechIcon icon={icon} />
-        </span>
-      ))}
+      <Picture key={String(dark)} source={pictures[dark ? "blue" : "sky"]} />
+      {dark && (
+        <>
+          <svg className="hero-scene__orbit" viewBox="0 0 1136 612" aria-hidden="true">
+            <path d="M80 330 Q 100 130 325 72 T 645 105" />
+          </svg>
+          {techIcons.map((icon) => (
+            <span
+              key={icon.name}
+              className={`hero-scene__chip hero-scene__chip--${icon.name
+                .toLowerCase()
+                .replace(".", "")}`}
+              aria-hidden="true"
+            >
+              <TechIcon icon={icon} />
+            </span>
+          ))}
+        </>
+      )}
     </div>
   );
 }

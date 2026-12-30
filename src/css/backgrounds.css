@@ -18,6 +18,87 @@
   --drift-one: 20, 110, 255;
   --drift-two: 34, 190, 238;
   --drift-three: 85, 80, 255;
+  /* accents: --accent is --accent-color in numbers, --halo is the light around things */
+  --accent-color: #3fbcff;
+  --accent: 63, 188, 255;
+  --halo: 40, 130, 255;
+  --line: 150, 185, 255;
+  --icon: #79b0ff;
+  --text-color: #d5def7;
+  --text-soft: #bac7ec;
+  --strong: #ffffff;
+  --surface: #0c2258;
+  --rule: rgba(150, 185, 255, 0.24);
+  --field-border: rgba(150, 185, 255, 0.4);
+  --field: rgba(8, 24, 72, 0.6);
+  --network-extras: 1;
+  --error: #ffc2b8;
+  --error-line: #ff8f7d;
+  --success: #6dffa0;
+  --glass-shine: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.07));
+  --card-shadow: 0 16px 40px rgba(3, 8, 28, 0.4);
+  --edge: 190, 215, 255;
+  --network-lines: 110, 185, 255;
+  --network-lights: 185, 228, 255;
+  --button-gradient: linear-gradient(120deg, #1f9bff, #0b5cff);
+  --code-screen: #0a1233;
+  --code-tabs: #0f1b43;
+  --effects: 1;
+}
+
+/* the one in use (see <html> in public/index.html): white and faded sky blue */
+[data-background="sky"] {
+  --page: #e6f2fb;
+  --page-low: rgba(230, 242, 251, 0.45);
+  --panel-border: #c3d6e4;
+  --rule: #dce4ea;
+  --field-border: #93a3b0;
+  --accent-color: #1b649a;
+  --accent: 27, 100, 154;
+  --strong: #18222c;
+  --surface: #ffffff;
+  --field: #ffffff;
+  --network-lines: 60, 130, 180;
+  --network-lights: 60, 130, 180;
+  --network-extras: 0;
+  --effects: 0.55;
+  --text-color: #3d4a56;
+  --text-soft: #586673;
+  --icon: #3a8cc4;
+  --error: #b3261e;
+  --error-line: #d6453b;
+  --success: #17703c;
+  --code-screen: #1b2733;
+  --code-tabs: #23313f;
+}
+
+/* calm and flat: soft shadows where the others have a neon glow */
+[data-background="slate"] {
+  --page-deep: #1e2a36;
+  --page-low: #222f3d;
+  --page-low-clear: rgba(34, 47, 61, 0);
+  --page: #293949;
+  --page-glow: #4a6a86;
+  --page-glow-clear: rgba(74, 106, 134, 0);
+  --menu: #273646;
+  --panel-border: #5b7186;
+  --shade: 22, 32, 43;
+  --bar: 32, 45, 58;
+  --raised: 96, 124, 150;
+  --drift-one: 84, 126, 163;
+  --drift-two: 98, 150, 158;
+  --drift-three: 110, 118, 160;
+  --accent-color: #92c5e8;
+  --accent: 146, 197, 232;
+  --halo: 14, 22, 32;
+  --line: 170, 195, 218;
+  --icon: #92c5e8;
+  --text-color: #dfe7ee;
+  --text-soft: #b9c7d4;
+  --button-gradient: linear-gradient(120deg, #447aab, #3a6a97);
+  --code-screen: #18232f;
+  --code-tabs: #202e3c;
+  --effects: 0.55;
 }
 
 [data-background="purple"] {

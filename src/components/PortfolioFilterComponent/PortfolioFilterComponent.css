@@ -1,23 +1,27 @@
 .gallery__list--item {
-  margin: 0 6px 12px;
-  padding: 0.5rem 1.2rem;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  background-color: var(--panel-color);
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: border-color 0.3s ease;
+  margin-right: 24px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-soft);
 }
+
 .gallery__list--item:hover {
-  border-color: var(--main-color);
+  color: var(--strong);
 }
+
 .gallery__list--item.custom__active {
-  border-color: transparent;
-  background: var(--button-gradient);
-  box-shadow: 0 0 20px rgba(20, 110, 255, 0.45);
+  border-color: var(--strong);
+  color: var(--strong);
+  font-weight: 600;
 }
+
+.gallery__list--item:focus {
+  outline: none;
+}
+
 .gallery__list--item:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--main-color);
   outline-offset: 3px;
 }

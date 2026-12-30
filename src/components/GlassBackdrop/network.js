@@ -24,6 +24,11 @@ let symbols = [];
 let pulses = [];
 let links = [];
 let time = 0;
+/* "r, g, b" of the lines and of the bright dots, see css/backgrounds.css */
+let lines = "";
+let lights = "";
+let extras = true; // the rings and the code symbols
+let background = null;
 let frame = null;
 let last = null;
 
@@ -138,16 +143,27 @@ function line(ctx, from, to, color) {
   ctx.stroke();
 }
 
+function readColors() {
+  const root = document.documentElement;
+  const chosen = root.getAttribute("data-background");
+  if (lines && chosen === background) return;
+  background = chosen;
+  const style = getComputedStyle(root);
+  lines = style.getPropertyValue("--network-lines").trim() || "110, 185, 255";
+  extras = style.getPropertyValue("--network-extras").trim() !== "0";
+  lights = style.getPropertyValue("--network-lights").trim() || "185, 228, 255";
+}
+
 function draw(ctx) {
   ctx.clearRect(0, 0, width, height);
   ctx.lineWidth = 1;
 
   const size = Math.max(width, height);
-  RINGS.forEach((ring, index) => {
+  (extras ? RINGS : []).forEach((ring, index) => {
     const x = width * ring.x;
     const y = height * ring.y;
     const radius = size * ring.r;
-    ctx.strokeStyle = "rgba(150, 200, 255, 0.22)";
+    ctx.strokeStyle = `rgba(${lines}, 0.22)`;
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
     ctx.stroke();
@@ -155,45 +171,46 @@ function draw(ctx) {
       const angle = time * ring.speed + offset + index;
       const lx = x + Math.cos(angle) * radius;
       const ly = y + Math.sin(angle) * radius;
-      dot(ctx, lx, ly, 7, "rgba(63, 188, 255, 0.18)");
-      dot(ctx, lx, ly, 2.6, "#8fdcff");
+      dot(ctx, lx, ly, 7, `rgba(${lines}, 0.18)`);
+      dot(ctx, lx, ly, 2.6, `rgb(${lights})`);
     });
   });
 
-  symbols.forEach((symbol) => {
+  (extras ? symbols : []).forEach((symbol) => {
     const alpha = 0.17 + Math.sin(time * 0.6 + symbol.phase) * 0.07;
     ctx.font = `500 ${symbol.size}px Consolas, Menlo, monospace`;
-    ctx.fillStyle = `rgba(110, 190, 255, ${alpha})`;
+    ctx.fillStyle = `rgba(${lines}, ${alpha})`;
     ctx.fillText(symbol.text, symbol.x, symbol.y);
   });
 
   links.forEach(({ from, to, strength }) => {
-    line(ctx, from, to, `rgba(95, 170, 255, ${strength * 0.28})`);
+    line(ctx, from, to, `rgba(${lines}, ${strength * 0.28})`);
   });
 
   if (mouse.power > 0.01) {
     points.forEach((point) => {
       const near =
         1 - Math.hypot(point.x - mouse.x, point.y - mouse.y) / MOUSE_DISTANCE;
-      if (near > 0) line(ctx, point, mouse, `rgba(120, 215, 255, ${
+      if (near > 0) line(ctx, point, mouse, `rgba(${lines}, ${
         near * 0.6 * mouse.power
       })`);
     });
   }
 
   points.forEach((point) => {
-    dot(ctx, point.x, point.y, point.radius, `rgba(190, 225, 255, ${point.alpha})`);
+    dot(ctx, point.x, point.y, point.radius, `rgba(${lights}, ${point.alpha})`);
   });
 
   pulses.forEach(({ from, to, progress }) => {
     const x = from.x + (to.x - from.x) * progress;
     const y = from.y + (to.y - from.y) * progress;
-    dot(ctx, x, y, 6, "rgba(63, 188, 255, 0.25)");
-    dot(ctx, x, y, 2.2, "#c9f1ff");
+    dot(ctx, x, y, 6, `rgba(${lines}, 0.25)`);
+    dot(ctx, x, y, 2.2, `rgb(${lights})`);
   });
 }
 
 function drawAll(all) {
+  readColors();
   canvases.forEach((item) => {
     if (all || item.visible) draw(item.ctx);
   });

@@ -1,34 +1,19 @@
 .tech-list {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 -8px -8px 0;
+  margin: 0;
   list-style: none;
 }
 
 .tech-list li {
   display: flex;
   align-items: center;
-  margin: 0 8px 8px 0;
-  padding: 9px 13px;
-  border: 1px solid rgba(150, 185, 255, 0.28);
-  border-radius: 12px;
-  background-color: rgba(var(--shade), 0.55);
-  color: #ffffff;
-  font-size: 16px;
-  white-space: nowrap;
+  margin: 0 28px 6px 0;
+  color: var(--strong);
 }
 
-.tech-list__logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  margin-right: 9px;
-  color: #3fbcff;
-}
-
-.tech-list__logo > svg {
-  max-width: 100%;
-  max-height: 100%;
+.tech-list svg {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
 }

@@ -4,7 +4,7 @@
   box-sizing: border-box;
   -webkit-box-sizing: border-box;
   -moz-box-sizing: border-box;
-  font-family: "Roboto", sans-serif;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
   padding: 0;
   margin: 0;
 }
@@ -14,175 +14,28 @@ html {
 }
 
 body {
-  line-height: 1.5;
   color: var(--text-color);
-  background-color: var(--page);
+  background-color: var(--surface);
+  font-size: 18px;
+  line-height: 1.6;
 }
 
 :root {
-  /* colors custom__submit*/
-  /* --text-color: #222831b7; */
-  /* --text-color: #14181db7; */
-  --text-color: #d5def7;
-  /* --text-color: #2d3436; */
-  --main-color: #3fbcff;
-  --submit-hover: #1c9950;
-  --secondary: #2c3e50;
-  --navbar-color: #313132;
-  --color-white: white;
-  --background-color: #555;
-  --border-color: #5f78b8;
-  --a-background-hover-icon: #f8f9fa;
-  --section-background-color: var(--page);
-  --panel-color: rgba(var(--raised), 0.4);
-  --button-gradient: linear-gradient(120deg, #1f9bff, #0b5cff);
-  --glow: 0 0 24px rgba(40, 130, 255, 0.5);
-  --submit-footer-icon-background: #191e22;
-  --slideshow-background: #f1f1f1f1;
-  /* space */
-  --padding-big: 4rem;
-  --padding-normal: 1rem;
-  --padding-small: 0.5rem;
-  --side-font: 0.875rem;
-}
-
-::-webkit-scrollbar-track {
-  background-color: var(--page-deep);
-}
-
-::-webkit-scrollbar {
-  width: 14px;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 10px;
-  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-  box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
-  background: linear-gradient(#1f9bff, #0b5cff);
+  --main-color: var(--accent-color);
 }
 
 /* ============================ reusable classes ============================ */
 
-/* clear dark glass: GlassBackdrop shows through it, and a light runs along the border */
-.glass {
-  position: relative;
-  border-radius: 24px;
-  background: radial-gradient(circle at 100% 0, rgba(63, 188, 255, 0.2), rgba(63, 188, 255, 0) 60%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03) 45%, rgba(255, 255, 255, 0.07)),
-    rgba(var(--shade), 0.4);
-  box-shadow: inset 0 0 0 1px rgba(190, 215, 255, 0.16), inset 0 0 28px rgba(190, 215, 255, 0.09),
-    0 16px 40px rgba(3, 8, 28, 0.4);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  transition: box-shadow 0.3s ease;
-}
-
-.glass:hover {
-  box-shadow: inset 0 0 0 1px rgba(190, 215, 255, 0.3), inset 0 0 34px rgba(120, 190, 255, 0.18),
-    0 16px 40px rgba(3, 8, 28, 0.4), var(--glow);
-}
-
-/* the border: a ring-shaped window onto a light that rotates behind it.
-   Rotating with transform is cheap; animating the gradient itself repaints every card. */
-.glass__light {
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  overflow: hidden;
-  padding: 1.5px;
-  border-radius: inherit;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-.glass__light::before {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 1000px;
-  height: 1000px;
-  margin: -500px 0 0 -500px;
-  background: conic-gradient(
-    rgba(63, 188, 255, 0) 0deg,
-    rgba(63, 188, 255, 0) 270deg,
-    rgba(63, 188, 255, 0.25) 305deg,
-    #8fdcff 350deg,
-    rgba(63, 188, 255, 0) 360deg
-  );
-  transform: rotate(40deg);
-  content: "";
-}
-
-/* still on phones and for reduced motion, to save battery */
-@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
-  .glass__light::before {
-    animation: glass-light 8s linear infinite;
-  }
-  .glass:nth-child(even) > .glass__light::before {
-    animation-delay: -3.5s;
-  }
-}
-
-@keyframes glass-light {
-  to {
-    transform: rotate(400deg);
-  }
-}
-
-main {
-  position: relative;
-  z-index: 0;
-  background-color: var(--page-low);
-}
-
 /* see revealCards.js */
 .reveal {
   opacity: 0;
-  transform: translateY(36px) scale(0.98);
+  transform: translateY(16px);
 }
 
 .reveal--in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* the hero eases in, one line after another, when the page opens */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-info > *,
-  .hero__stage > * {
-    animation: ease-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-  .hero-info > :nth-child(2),
-  .hero__stage > :nth-child(1) {
-    animation-delay: 0.1s;
-  }
-  .hero-info > :nth-child(3) {
-    animation-delay: 0.18s;
-  }
-  .hero-info > :nth-child(4),
-  .hero__stage > :nth-child(2) {
-    animation-delay: 0.26s;
-  }
-  .hero-info > :nth-child(5) {
-    animation-delay: 0.34s;
-  }
-  .hero-info > :nth-child(6),
-  .hero__stage > :nth-child(3) {
-    animation-delay: 0.42s;
-  }
-}
-
-@keyframes ease-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
 @media print {
@@ -196,175 +49,112 @@ main {
 .container,
 .hero__inner {
   width: 92%;
-  max-width: 1360px;
+  max-width: 1180px;
   margin-right: auto;
   margin-left: auto;
   padding-right: 0;
   padding-left: 0;
 }
 
-.site-card {
-  padding: 1.2rem;
+/* extra room on top, so headings clear the fixed bar */
+.site-section {
+  padding: 116px 0 88px;
 }
 
-.site-badge {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-right: 0.8rem;
-  border-radius: 12px;
-  background: var(--button-gradient);
-  color: #ffffff;
-  font-size: 1rem;
+.site-section--tint {
+  background-color: var(--page-low);
 }
 
-.site-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+/* GlassBackdrop is drawn between this background and the text */
+main {
+  position: relative;
+  z-index: 0;
+  background-color: var(--surface);
+}
+
+.card-light {
+  display: none;
+}
+
+/* the heading on the left, the text beside it */
+.site-split {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 24px 48px;
+}
+
+.site-title {
+  margin: 0 0 16px;
+  color: var(--strong);
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* the heading stays in view while its section is read */
+@media (min-width: 992px) {
+  .site-split > :first-child {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 104px;
+    align-self: start;
+  }
+}
+
+@media (max-width: 991px) {
+  .site-section {
+    padding: 92px 0 56px;
+  }
+  .site-split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+.site-link {
+  color: var(--main-color);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.site-link:hover {
+  color: var(--strong);
 }
 
 .site-button {
-  margin: 0 8px 12px;
-  padding: 0.8rem 1.4rem;
-  border: 1px solid #8798c9;
-  border-radius: 12px;
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid var(--strong);
+  border-radius: 6px;
   background: none;
-  color: #ffffff;
-  font-size: 0.9rem;
+  color: var(--strong);
+  font-size: 17px;
   font-weight: 500;
   line-height: 1.5;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .site-button:hover {
-  border-color: var(--main-color);
-  box-shadow: var(--glow);
+  background-color: var(--strong);
   color: #ffffff;
   text-decoration: none;
 }
 
 .site-button--main {
-  border-color: transparent;
-  background: var(--button-gradient);
-}
-
-.site-button i,
-.site-button svg {
-  margin-right: 0.3rem;
-}
-
-.site-button:focus-visible,
-.site-card:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
-
-.custom__outline:focus {
-  outline: none;
-}
-
-.padding-top-bottom {
-  /* extra room on top so headings clear the fixed navbar */
-  padding: calc(var(--padding-big) + 2rem) 0 var(--padding-big);
-}
-
-.custom__background {
-  /* background-color: var(--section-background-color, #f2f2f2); */
-  background-color: var(--section-background-color, #061643);
-}
-
-.custom__underline {
-  position: relative;
-}
-
-.custom__underline::before {
-  content: attr(data-title);
-  position: absolute;
-  padding: 0 0 5px 0;
-  width: 0;
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  border-bottom: 2px solid var(--main-color, #2ecc71);
-  transition: width 0.3s ease, color 0.3s ease;
-}
-
-.custom__underline:hover::before {
-  width: 100%;
-  color: var(--main-color, #2ecc71);
-  transition: width 0.3s ease, color 0.3s ease;
-}
-
-.h2__style {
+  background-color: var(--strong);
   color: #ffffff;
 }
 
-h2.h2__style {
-  font-weight: 700;
-}
-
-h2.h2__style::after {
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  width: 64px;
-  height: 4px;
-  margin-left: -32px;
-  border-radius: 2px;
+.site-button--main:hover {
   background-color: var(--main-color);
-  content: "";
 }
 
-section .lead {
-  font-size: 1rem;
-}
-
-.header-info .custom__button,
-.resume .custom__button {
-  padding: var(--font-size-small, 1.5rem);
-  display: inline-block;
-  color: var(--main-color, #2ecc71);
-  border-color: var(--main-color, #2ecc71);
-  text-decoration: none;
-  margin-top: 1.5rem;
-  border-radius: 1rem;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.custom__button {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-}
-
-.custom__button::before {
-  content: "";
-  top: 0;
-  left: -100%;
-  /* background-color: var(--main-color, #2ecc71); */
-  /* background: linear-gradient(90deg, #0700b8 0%, #00ff88 100%); */
-  background: linear-gradient(120deg, #3fbcff, #1f7bff);
-  border-color: white;
-  border-radius: 1rem;
-  z-index: -1;
-  height: 100%;
-  width: 100%;
-  position: absolute;
-  transition: left 0.4s ease;
-}
-
-.custom__button:hover::before {
-  left: 0;
-  top: 0;
-}
-
-.custom__shadow {
-  /* box-shadow: 0px 0px 7px 2px rgba(0, 0, 0, 0.27); */
-  box-shadow: 0rem 0rem 0.25rem 0.025rem rgba(0, 0, 0, 0.21);
+.site-button:focus-visible,
+.site-link:focus-visible,
+.hero-info a:focus-visible,
+.project a:focus-visible {
+  outline: 2px solid var(--main-color);
+  outline-offset: 3px;
 }
 
 @media only screen and (min-width: 576px) {
@@ -372,9 +162,3 @@ section .lead {
     font-size: 1.25rem;
   }
 }
-/* 
-@media only screen and (max-width: 1024px) {
-  .hero-section .hero-image-holder {
-    background-attachment: local !important;
-  }
-} */

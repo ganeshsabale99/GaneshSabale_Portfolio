@@ -1,0 +1,511 @@
+/*
+ * The dark theme: the same page in blue glass, with gradients, glowing borders
+ * and drifting lights. The light theme does not use anything in this file.
+ */
+[data-background="blue"] ::-webkit-scrollbar {
+  width: 14px;
+}
+
+[data-background="blue"] ::-webkit-scrollbar-track {
+  background-color: var(--page-deep);
+}
+
+[data-background="blue"] ::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--button-gradient);
+}
+
+/* ---- top bar ---- */
+[data-background="blue"] .navbar {
+  background: none;
+}
+
+[data-background="blue"] .header--scrolled .navbar {
+  border-color: rgba(var(--line), 0.18);
+  background-color: rgba(var(--bar), 0.82);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+[data-background="blue"] .navbar .navbar-nav .nav-link.active {
+  border-color: var(--main-color);
+  color: var(--main-color);
+}
+
+@media (min-width: 768px) {
+  [data-background="blue"] .navbar .navbar-nav .nav-link--button,
+  [data-background="blue"] .navbar .navbar-nav .nav-link--button.active,
+  [data-background="blue"] .navbar .navbar-nav .nav-link--button:hover {
+    border-color: transparent;
+    background: var(--button-gradient);
+    color: #ffffff;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-background="blue"] .navbar-collapse .navbar-nav {
+    margin: 8px 0;
+    padding: 6px 18px;
+    border: 1px solid rgba(var(--line), 0.24);
+    border-radius: 18px;
+    background-color: var(--menu);
+  }
+}
+
+/* ---- first screen ---- */
+[data-background="blue"] .hero {
+  background: linear-gradient(var(--page-low-clear) 72%, var(--page-low)),
+    radial-gradient(34% 42% at 67% 80%, var(--page-glow) 0%, var(--page-glow-clear) 100%),
+    linear-gradient(100deg, var(--page-deep), var(--page) 40%);
+}
+
+[data-background="blue"] .hero-info__intro img {
+  /* same size as in the light theme, so nothing moves when they change */
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--main-color);
+  box-shadow: 0 0 34px rgba(var(--halo), 0.7);
+}
+
+[data-background="blue"] .site-button {
+  border-color: rgba(var(--line), 0.6);
+  border-radius: 12px;
+}
+
+[data-background="blue"] .site-button:hover {
+  border-color: var(--main-color);
+  background: none;
+  box-shadow: 0 0 24px rgba(var(--halo), 0.5);
+}
+
+[data-background="blue"] .site-button--main,
+[data-background="blue"] .site-button--main:hover {
+  border-color: transparent;
+  background: var(--button-gradient);
+}
+
+@media (max-width: 991px) {
+  [data-background="blue"] .hero {
+    background: linear-gradient(var(--page-low-clear) 82%, var(--page-low)),
+      linear-gradient(var(--page-deep), var(--page) 45%);
+  }
+}
+
+/* ---- sections: one column, headings in the middle ---- */
+[data-background="blue"] main {
+  background-color: var(--page-low);
+}
+
+[data-background="blue"] .site-section--tint {
+  background: none;
+}
+
+[data-background="blue"] .site-split {
+  display: block;
+}
+
+[data-background="blue"] .site-split > :first-child {
+  position: relative;
+  top: 0;
+}
+
+[data-background="blue"] .site-title {
+  position: relative;
+  margin-bottom: 44px;
+  font-size: 38px;
+  text-align: center;
+}
+
+[data-background="blue"] .site-title::after {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  width: 64px;
+  height: 4px;
+  margin-left: -32px;
+  border-radius: 2px;
+  background-color: var(--main-color);
+  content: "";
+}
+
+/* ---- glass cards ---- */
+[data-background="blue"] .about-me__numbers div,
+[data-background="blue"] .skill-group,
+[data-background="blue"] .project,
+[data-background="blue"] .resume__part,
+[data-background="blue"] .contact__list div,
+[data-background="blue"] .contact-form {
+  position: relative;
+  border: 0;
+  border-radius: 24px;
+  background: radial-gradient(circle at 100% 0, rgba(var(--accent), 0.2), rgba(var(--accent), 0) 60%),
+    var(--glass-shine), rgba(var(--shade), 0.4);
+  box-shadow: inset 0 0 0 1px rgba(var(--edge), 0.16), inset 0 0 28px rgba(var(--edge), 0.09), var(--card-shadow);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  transition: box-shadow 0.3s ease;
+}
+
+[data-background="blue"] .skill-group:hover,
+[data-background="blue"] .project:hover,
+[data-background="blue"] .contact__list div:hover {
+  box-shadow: inset 0 0 0 1px rgba(var(--edge), 0.3), inset 0 0 34px rgba(var(--accent), 0.14), var(--card-shadow),
+    0 0 24px rgba(var(--halo), 0.5);
+}
+
+[data-background="blue"] .card-light {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  padding: 1.5px;
+  border-radius: inherit;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--effects);
+  pointer-events: none;
+}
+
+[data-background="blue"] .card-light::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1000px;
+  height: 1000px;
+  margin: -500px 0 0 -500px;
+  background: conic-gradient(
+    rgba(var(--accent), 0) 0deg,
+    rgba(var(--accent), 0) 270deg,
+    rgba(var(--accent), 0.25) 305deg,
+    rgba(var(--accent), 0.9) 350deg,
+    rgba(var(--accent), 0) 360deg
+  );
+  transform: rotate(40deg);
+  content: "";
+}
+
+/* still on phones and for reduced motion, to save battery */
+@media (min-width: 992px) and (prefers-reduced-motion: no-preference) {
+  [data-background="blue"] .card-light::before {
+    animation: card-light 8s linear infinite;
+  }
+  [data-background="blue"] .skill-group:nth-child(even) > .card-light::before {
+    animation-delay: -3.5s;
+  }
+}
+
+@keyframes card-light {
+  to {
+    transform: rotate(400deg);
+  }
+}
+
+/* ---- icons ---- */
+[data-background="blue"] .card-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 14px;
+  border-radius: 12px;
+  background: var(--button-gradient);
+  color: #ffffff;
+}
+
+[data-background="blue"] .skill-group h3,
+[data-background="blue"] .resume__part h3,
+[data-background="blue"] .contact__list dt {
+  display: flex;
+  align-items: center;
+}
+
+[data-background="blue"] .contact__list div {
+  align-items: center;
+}
+
+[data-background="blue"] .contact__list dt {
+  width: 150px;
+}
+
+[data-background="blue"] .about-me__numbers dd {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+[data-background="blue"] .about-me__numbers .card-icon {
+  margin: 0 0 10px;
+}
+
+[data-background="blue"] .project__head .card-icon {
+  margin: 0 0 16px;
+}
+
+/* ---- about ---- */
+[data-background="blue"] .about-me p {
+  max-width: 780px;
+  margin-right: auto;
+  margin-left: auto;
+  text-align: center;
+}
+
+[data-background="blue"] .about-me__numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+[data-background="blue"] .about-me__numbers div {
+  align-items: center;
+  margin: 0;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+[data-background="blue"] .about-me__numbers dd {
+  color: var(--main-color);
+  font-size: 38px;
+}
+
+/* ---- skills ---- */
+[data-background="blue"] .skills .site-split > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+[data-background="blue"] .skill-group {
+  display: block;
+  padding: 24px;
+}
+
+[data-background="blue"] .skill-group h3 {
+  margin-bottom: 16px;
+  color: var(--strong);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+[data-background="blue"] .tech-list {
+  margin: 0 -8px -8px 0;
+}
+
+[data-background="blue"] .tech-list li {
+  margin: 0 8px 8px 0;
+  padding: 7px 13px;
+  border: 1px solid rgba(var(--line), 0.28);
+  border-radius: 12px;
+  background-color: rgba(var(--shade), 0.55);
+  font-size: 16px;
+}
+
+/* ---- projects ---- */
+[data-background="blue"] .portfolio__intro {
+  margin: 0 auto 24px;
+  text-align: center;
+}
+
+[data-background="blue"] .gallery__list {
+  display: flex;
+  justify-content: center;
+}
+
+[data-background="blue"] .gallery__list--item {
+  margin: 0 6px;
+  padding: 8px 22px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background-color: rgba(var(--raised), 0.4);
+  color: var(--strong);
+}
+
+[data-background="blue"] .gallery__list--item.custom__active {
+  border-color: transparent;
+  background: var(--button-gradient);
+  box-shadow: 0 0 20px rgba(var(--halo), 0.45);
+  font-weight: 500;
+}
+
+[data-background="blue"] .card-holder {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+}
+
+[data-background="blue"] .project {
+  grid-column: span 3;
+  overflow: hidden;
+  margin: 0;
+  padding: 24px;
+}
+
+[data-background="blue"] .card-holder .project--work {
+  display: block;
+  grid-column: span 2;
+}
+
+[data-background="blue"] .project h3 {
+  color: var(--main-color);
+}
+
+[data-background="blue"] .project__image {
+  margin: -24px -24px 20px;
+  border: 0;
+  border-bottom: 1px solid var(--panel-border);
+  border-radius: 0;
+}
+
+[data-background="blue"] .project__image img {
+  transition: transform 0.4s ease;
+}
+
+[data-background="blue"] .project:hover .project__image img {
+  transform: scale(1.04);
+}
+
+[data-background="blue"] .project .project__body {
+  margin-top: 12px;
+}
+
+/* ---- resume ---- */
+[data-background="blue"] .resume__links {
+  margin: 0 0 28px;
+  text-align: center;
+}
+
+[data-background="blue"] .resume__links a {
+  margin: 0 12px 6px;
+}
+
+[data-background="blue"] .resume .site-split > :last-child {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+[data-background="blue"] .resume__part,
+[data-background="blue"] .resume__part + .resume__part {
+  margin: 0;
+  padding: 28px;
+}
+
+[data-background="blue"] .resume__part ol {
+  margin-left: 7px;
+  border-left: 2px solid var(--panel-border);
+}
+
+[data-background="blue"] .resume__part li {
+  display: block;
+  position: relative;
+  padding: 0 0 26px 26px;
+  border: 0;
+}
+
+[data-background="blue"] .resume__part li:last-child {
+  padding-bottom: 0;
+}
+
+[data-background="blue"] .resume__part li::before {
+  position: absolute;
+  top: 7px;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--main-color);
+  border-radius: 50%;
+  background-color: var(--page);
+  content: "";
+}
+
+[data-background="blue"] .resume__date {
+  color: var(--main-color);
+}
+
+/* ---- contact ---- */
+[data-background="blue"] .contact .site-title {
+  text-align: left;
+}
+
+[data-background="blue"] .contact .site-title::after {
+  left: 0;
+  margin-left: 0;
+}
+
+[data-background="blue"] .contact__list {
+  display: grid;
+  gap: 14px;
+}
+
+[data-background="blue"] .contact__list div {
+  padding: 16px 20px;
+  border-radius: 18px;
+}
+
+[data-background="blue"] .contact-form {
+  padding: 28px;
+}
+
+[data-background="blue"] .copyright {
+  background-color: var(--page-deep);
+}
+
+[data-background="blue"] .cursor__ring {
+  border-color: var(--main-color);
+  box-shadow: 0 0 14px rgba(var(--halo), 0.4);
+}
+
+@media (max-width: 991px) {
+  [data-background="blue"] .skills .site-split > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-background="blue"] .card-holder .project--work {
+    grid-column: span 6;
+  }
+  [data-background="blue"] .resume .site-split > :last-child {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  [data-background="blue"] .site-title {
+    font-size: 32px;
+  }
+  [data-background="blue"] .card-holder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-background="blue"] .project,
+  [data-background="blue"] .card-holder .project--work {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 660px) {
+  [data-background="blue"] .skills .site-split > div,
+  [data-background="blue"] .about-me__numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* small phones: the label above the link, both beside the icon */
+@media (max-width: 480px) {
+  [data-background="blue"] .contact__list div {
+    display: block;
+  }
+  [data-background="blue"] .contact__list dt {
+    align-items: flex-start;
+    width: auto;
+    height: 22px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  [data-background="blue"] .contact__list dd {
+    margin-left: 58px;
+    line-height: 1.4;
+  }
+}

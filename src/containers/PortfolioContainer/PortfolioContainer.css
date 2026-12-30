@@ -1,41 +1,24 @@
 .portfolio__intro {
-  margin: 0 0 1.5rem;
+  max-width: 620px;
+  margin: 0 0 20px;
 }
 
 .gallery__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 2rem;
+  margin-bottom: 28px;
 }
 
 .card-holder {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
 }
 
-.card-holder .project {
-  grid-column: span 3;
-}
-
-/* three work projects in one row */
 .card-holder .project--work {
-  grid-column: span 2;
-}
-
-@media (max-width: 991px) {
-  .card-holder .project--work {
-    grid-column: span 6;
-  }
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 767px) {
   .card-holder {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .card-holder .project,
-  .card-holder .project--work {
-    grid-column: auto;
   }
 }

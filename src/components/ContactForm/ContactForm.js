@@ -92,12 +92,12 @@ export default function ContactForm() {
 
   return (
     <form
-      className="site-card glass contact-form"
+      className="contact-form"
       onSubmit={send}
       onChange={recheck}
       noValidate
     >
-      <span className="glass__light" aria-hidden="true"></span>
+      <span className="card-light" aria-hidden="true"></span>
       <p hidden>
         <label>
           Leave this empty: <input name="website" defaultValue="" tabIndex="-1" autoComplete="off" />

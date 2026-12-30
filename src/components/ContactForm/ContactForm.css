@@ -1,12 +1,8 @@
-.contact-form {
-  text-align: left;
-}
-
 .contact-form__title {
   margin: 0 0 1rem;
-  color: #ffffff;
-  font-size: 1.2rem;
-  font-weight: 700;
+  color: var(--strong);
+  font-size: 20px;
+  font-weight: 600;
 }
 
 .contact-form__row {
@@ -22,14 +18,14 @@
 .contact-form__field label {
   display: block;
   margin: 0;
-  color: #d5def7;
+  color: var(--text-color);
   font-size: 16px;
   font-weight: 500;
 }
 
 .contact-form__label--required::after {
   content: " *";
-  color: #ffc2b8;
+  color: var(--error);
 }
 
 .contact-form__field input,
@@ -38,12 +34,11 @@
   width: 100%;
   margin-top: 6px;
   padding: 11px 14px;
-  border: 1px solid rgba(150, 185, 255, 0.32);
-  border-radius: 12px;
-  background-color: rgba(var(--shade), 0.6);
-  color: #ffffff;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  background-color: var(--field);
+  color: var(--strong);
   font-size: 17px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .contact-form textarea {
@@ -52,24 +47,22 @@
 }
 
 .contact-form__field [aria-invalid="true"] {
-  border-color: #ff8f7d;
+  border-color: var(--error-line);
 }
 
 .contact-form__error {
   margin: 6px 0 0;
-  color: #ffc2b8;
+  color: var(--error);
   font-size: 15px;
 }
 
 .contact-form__field input:focus,
 .contact-form__field textarea:focus {
   border-color: var(--main-color);
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(63, 188, 255, 0.25);
+  outline: 1px solid var(--main-color);
 }
 
 .contact-form__send {
-  width: 100%;
   margin: 4px 0 0;
 }
 
@@ -89,12 +82,12 @@
 }
 
 .contact-form__status--sent {
-  color: #6dffa0;
+  color: var(--success);
 }
 
 .contact-form__status--failed,
 .contact-form__status--failed a {
-  color: #ffc2b8;
+  color: var(--error);
 }
 
 .contact-form__status--failed a {

@@ -49,17 +49,21 @@ export function createCodeScreen() {
   canvas.width = 1024;
   canvas.height = 512;
   const ctx = canvas.getContext("2d");
+  // the colours of the chosen background, see css/backgrounds.css
+  const style = getComputedStyle(document.documentElement);
+  const screenColor = style.getPropertyValue("--code-screen").trim() || "#0a1233";
+  const tabsColor = style.getPropertyValue("--code-tabs").trim() || "#0f1b43";
   let file = 0;
   let clock = 0;
   let drawn = "";
 
   function draw(count, cursorOn) {
     ctx.setTransform(canvas.width / WIDTH, 0, 0, canvas.height / HEIGHT, 0, 0);
-    ctx.fillStyle = "#0a1233";
+    ctx.fillStyle = screenColor;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    ctx.fillStyle = "#0f1b43";
+    ctx.fillStyle = tabsColor;
     ctx.fillRect(0, 0, WIDTH, 92);
-    ctx.fillStyle = "#1c2c5c";
+    ctx.fillStyle = "rgba(150, 180, 230, 0.16)";
     ctx.fillRect(0, 91, WIDTH, 2);
 
     ["#ff5f57", "#febc2e", "#28c840"].forEach((color, i) => {
@@ -70,11 +74,11 @@ export function createCodeScreen() {
     });
     ctx.textBaseline = "middle";
     ctx.textAlign = "center";
-    ctx.font = "500 31px Roboto, Arial, sans-serif";
+    ctx.font = '500 31px "IBM Plex Sans", Arial, sans-serif';
     FILES.forEach((item, i) => {
       const x = 205 + i * 262;
       if (i === file) {
-        ctx.fillStyle = "#0a1233";
+        ctx.fillStyle = screenColor;
         ctx.fillRect(x, 0, 262, 93);
         ctx.fillStyle = "#35c5f5";
         ctx.fillRect(x, 86, 262, 7);

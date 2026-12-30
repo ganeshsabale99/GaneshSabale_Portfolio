@@ -1,31 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import NavbarLinks from "../../components/Navbar/NavbarLinks/NavbarLinks";
 import NavbarIcon from "../../components/Navbar/NavbarIcon/NavbarIcon";
-import SettingsButton from "../../components/SettingsButton/SettingsButton";
+import ThemeButton from "../../components/ThemeButton/ThemeButton";
 import NavbarLogo from "../../components/Navbar/NavbarLogo/NavbarLogo";
 import { navbarLinks, logoData } from "../../portfolioData";
 import "./HeaderContainer.css";
 
 export default function HeaderContainer() {
   const [scrolled, setScrolled] = useState(false);
-  const progress = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const page = document.documentElement;
-      const length = page.scrollHeight - window.innerHeight;
-      setScrolled(window.pageYOffset > 20);
-      progress.current.style.transform = `scaleX(${
-        length > 0 ? Math.min(window.pageYOffset / length, 1) : 0
-      })`;
-    };
+    const onScroll = () => setScrolled(window.pageYOffset > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const navbar_anchor = navbarLinks.map((item) => {
@@ -54,11 +42,10 @@ export default function HeaderContainer() {
       className={`header fixed-top w-100 ${scrolled ? "header--scrolled" : ""}`}
     >
       {/* <!-- Navigation bar   fixed-top --> */}
-      <nav className="navbar navbar-expand-md navbar-dark" id="navbar">
+      <nav className="navbar navbar-expand-md" id="navbar">
         <div className="container">
           {logoDetails}
-          {/* colour settings, phones only */}
-          <SettingsButton className="color-toggler--bar" />
+          <ThemeButton />
           {/* hamburger icon */}
           <NavbarIcon />
           <div
@@ -69,7 +56,6 @@ export default function HeaderContainer() {
           </div>
         </div>
       </nav>
-      <span className="header__progress" ref={progress} aria-hidden="true"></span>
     </header>
   );
 }

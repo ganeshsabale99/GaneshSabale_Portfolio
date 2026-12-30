@@ -9,7 +9,8 @@ const colorContainerData = {
 };
 
 const defaultColor = {
-  defaultColor: "#3fbcff",
+  // empty: the accent that belongs to the chosen background
+  defaultColor: "",
 };
 
 const colorList = [
@@ -44,27 +45,26 @@ const headerInfo = {
   lastName: "Sabale",
   job: "Full Stack Developer",
   summary:
-    "I build scalable, user-centric web applications with modern technologies, turning ideas into real, impactful products.",
+    "I build dashboards and real-time web apps with React, Node.js and PostgreSQL. Based in Pune, working at Gupio Services.",
   resumeLink: require("./download/GaneshSabale_Resume.pdf"),
   resumeFileName: "GaneshSabale_Resume.pdf",
-  fontIcon: "fas fa-download",
-  AnchorText: "Download Resume",
+  AnchorText: "Download resume",
   projectsLink: "#projects",
-  projectsText: "View Projects",
+  projectsText: "See my work",
 };
 
 const headerStats = [
-  { id: 1, value: "3+", label: "Years of Experience", fontIcon: "fas fa-briefcase" },
-  { id: 2, value: "10+", label: "Projects Delivered", fontIcon: "fas fa-layer-group" },
-  { id: 3, value: "3+", label: "Products in Production", fontIcon: "fas fa-users" },
+  { id: 1, value: "3+", label: "years of experience" },
+  { id: 2, value: "10+", label: "projects delivered" },
+  { id: 3, value: "3+", label: "products in production" },
 ];
-/* Work projects have no public links or screenshots, so they show a fontIcon instead of imgURL. */
+/* Work projects have no public links or screenshots, so they have no imgURL. */
 const projectsData = [
   {
     id: 5,
     projectName: "SaaS Admin Dashboard",
-    fontIcon: "fas fa-chart-line",
-    category: "Gupio Services · Team lead",
+    icon: "chart",
+    category: "Gupio Services, team lead",
     technologies: ["React", "Node.js", "PostgreSQL", "Redis", "Socket.IO"],
     project__info:
       "A real-time SaaS platform for assignments, driver tracking, monitoring, and approval workflows. I led the development.",
@@ -73,8 +73,8 @@ const projectsData = [
   {
     id: 6,
     projectName: "Client Dashboard",
-    fontIcon: "fas fa-user-shield",
-    category: "Gupio Services · Solo project",
+    icon: "shield",
+    category: "Gupio Services, solo project",
     technologies: ["React", "Node.js", "PostgreSQL", "JWT", "Redux"],
     project__info:
       "A secure customer portal with operational analytics, REST API integration, and role-based access. I delivered it independently.",
@@ -83,8 +83,8 @@ const projectsData = [
   {
     id: 7,
     projectName: "Tech Park Analyzer",
-    fontIcon: "fas fa-chart-pie",
-    category: "Gupio Services · Reporting",
+    icon: "pie",
+    category: "Gupio Services, reporting",
     technologies: ["React", "Node.js", "PostgreSQL"],
     project__info:
       "A reporting and visualization platform. I optimized its SQL queries and cut report generation time by 60%.",
@@ -95,12 +95,12 @@ const projectsData = [
     liveDemo: "https://splendid-belekoy-c6fd7a.netlify.app/",
     projectName: "Clone of NNNOW.com",
     imgURL: require("./images/project1.jpg"),
-    liveDemoText: "Live Demo",
+    liveDemoText: "Live demo",
     category: "E-commerce",
     technologies: ["JavaScript", "HTML5", "CSS3", "Bootstrap"],
     project__info:
       "A clone of the NNNOW online store with the full shopping flow: sign up, form validation, and placing an order.",
-    sourceCodeText: "Source Code",
+    sourceCodeText: "Source code",
     sourceURL: "https://github.com/ganeshsabale99/NNNOWClone",
     filter__word: "javaScript",
   },
@@ -109,12 +109,12 @@ const projectsData = [
     liveDemo: "https://bespoke-starburst-0ea0ed.netlify.app/",
     projectName: "Clone of SSENSE.com",
     imgURL: require("./images/project2.jpg"),
-    liveDemoText: "Live Demo",
-    category: "E-commerce · Team project",
+    liveDemoText: "Live demo",
+    category: "E-commerce, team project",
     technologies: ["JavaScript", "HTML5", "CSS3", "Bootstrap"],
     project__info:
       "A clone of the SSENSE online store with the full shopping flow: sign up, form validation, and placing an order.",
-    sourceCodeText: "Source Code",
+    sourceCodeText: "Source code",
     sourceURL: "https://github.com/AkshayPandey007/UNIT-3-FINAL-SSENSE",
     filter__word: "javaScript",
   },
@@ -123,12 +123,12 @@ const projectsData = [
     liveDemo: "https://resplendent-gaufre-b3e9ae.netlify.app/",
     projectName: "Clone of MODESENS.com",
     imgURL: require("./images/project3.jpg"),
-    liveDemoText: "Live Demo",
+    liveDemoText: "Live demo",
     category: "E-commerce",
     technologies: ["JavaScript", "HTML5", "CSS3", "Bootstrap"],
     project__info:
       "A clone of the MODESENS online store with the full shopping flow: sign up, form validation, and placing an order.",
-    sourceCodeText: "Source Code",
+    sourceCodeText: "Source code",
     sourceURL: "https://github.com/ganeshsabale99/modesens.com-clone-Project",
     filter__word: "javaScript",
   },
@@ -137,7 +137,7 @@ const projectsData = [
     liveDemo: "https://cerulean-custard-252dcb.netlify.app/",
     projectName: "Clone of NAUKRI.com",
     imgURL: require("./images/project4.png"),
-    liveDemoText: "Live Demo",
+    liveDemoText: "Live demo",
     category: "Job portal",
     technologies: ["React", "Redux", "Chakra UI"],
     project__info:
@@ -147,9 +147,10 @@ const projectsData = [
 ];
 
 const portfolioSection = {
-  title: "projects",
-  privateText: "No public demo or code",
-  paragraph: "Products from my work, and websites you can try live.",
+  id: "projects",
+  title: "Projects",
+  paragraph:
+    "The first three are company products, so there is no public link. The others you can open and try.",
 };
 
 const portfolioList = [
@@ -163,12 +164,12 @@ const SkillsSection = {
   // skillsImage: require("./images/skills.png"),
 };
 
-/* A skill shows its logo from TechList/skillIcons.js, or its fontIcon if it has no logo. */
+/* A skill shows its logo from TechList/skillIcons.js. */
 const skillGroups = [
   {
     id: 1,
     title: "Frontend",
-    fontIcon: "fas fa-desktop",
+    icon: "screen",
     skills: [
       { name: "React" },
       { name: "Redux" },
@@ -180,88 +181,68 @@ const skillGroups = [
   {
     id: 2,
     title: "Backend",
-    fontIcon: "fas fa-server",
+    icon: "server",
     skills: [
       { name: "Node.js" },
       { name: "Express.js" },
-      { name: "RESTful APIs", fontIcon: "fas fa-exchange-alt" },
+      { name: "RESTful APIs" },
     ],
   },
   {
     id: 3,
     title: "Databases",
-    fontIcon: "fas fa-database",
+    icon: "database",
     skills: [{ name: "PostgreSQL" }, { name: "Redis" }, { name: "Prisma ORM" }],
   },
   {
     id: 4,
     title: "Languages",
-    fontIcon: "fas fa-code",
+    icon: "code",
     skills: [
       { name: "JavaScript" },
       { name: "TypeScript" },
-      { name: "SQL", fontIcon: "fas fa-table" },
+      { name: "SQL" },
     ],
   },
   {
     id: 5,
-    title: "Auth & Real-time",
-    fontIcon: "fas fa-bolt",
+    title: "Auth and real-time",
+    icon: "bolt",
     skills: [
       { name: "JWT" },
-      { name: "RBAC", fontIcon: "fas fa-user-shield" },
+      { name: "RBAC" },
       { name: "Socket.IO" },
       { name: "Firebase" },
     ],
   },
   {
     id: 6,
-    title: "Tools & Workflow",
-    fontIcon: "fas fa-tools",
+    title: "Tools",
+    icon: "sliders",
     skills: [
       { name: "Git" },
       { name: "GitHub" },
       { name: "Postman" },
       { name: "Jira" },
       { name: "Vercel" },
-      { name: "Agile / Scrum", fontIcon: "fas fa-sync-alt" },
+      { name: "Agile / Scrum" },
     ],
   },
 ];
 
 const AboutSection = {
   id: "about",
-  title: "about me",
+  title: "About me",
   intro:
-    "Hello! I’m Ganesh Sabale, a Full Stack Developer building web applications with React.js, Node.js, Express.js, and PostgreSQL.",
-  points: [
-    {
-      id: 1,
-      title: "My current role",
-      fontIcon: "fas fa-briefcase",
-      text:
-        "At Gupio Services, I led a team of four developers on a SaaS admin dashboard and independently built a client-facing dashboard with analytics, real-time data views, and role-based access control.",
-    },
-    {
-      id: 2,
-      title: "What I build",
-      fontIcon: "fas fa-layer-group",
-      text:
-        "I enjoy working across the whole stack: responsive user interfaces, RESTful APIs, real-time features, and backend services.",
-    },
-    {
-      id: 3,
-      title: "What I care about",
-      fontIcon: "fas fa-tachometer-alt",
-      text:
-        "Speed. I make applications faster through query optimization, caching, and frontend rendering improvements.",
-    },
+    "At Gupio Services I led a team of four developers on a SaaS admin dashboard, and built a client dashboard on my own, with analytics, live data and role-based access.",
+  paragraphs: [
+    "I work across the whole stack: the interface in React, the APIs in Node.js and Express, and the PostgreSQL database behind them.",
+    "What I care about most is speed: faster queries, caching, and pages that don’t render more than they need to.",
   ],
   highlights: [
-    { id: 1, value: "3+", label: "Years of experience" },
-    { id: 2, value: "4", label: "Developers in the team I led" },
-    { id: 3, value: "100K+", label: "Daily operations supported" },
-    { id: 4, value: "80%", label: "Performance improvement" },
+    { id: 2, value: "4", label: "Developers in the team I led", icon: "people" },
+    { id: 3, value: "100K+", label: "Daily operations supported", icon: "pulse" },
+    { id: 4, value: "80%", label: "Performance improvement", icon: "gauge" },
   ],
 };
 const AboutServices = {
@@ -300,8 +281,8 @@ const AboutServices = {
 
 const resumeData = {
   id: "resume",
-  resumeInfo: "My experience and education at a glance. The full details are in the PDF.",
-  resumeViewText: "View Resume",
+  title: "Resume",
+  resumeViewText: "Open in browser",
   resumeAnchorText: "Download PDF",
   resumeFileName: "GaneshSabale_Resume.pdf",
   resumeURL: require("./download/GaneshSabale_Resume.pdf"),
@@ -309,7 +290,7 @@ const resumeData = {
     {
       id: 1,
       title: "Experience",
-      fontIcon: "fas fa-briefcase",
+      icon: "briefcase",
       items: [
         {
           id: 1,
@@ -332,7 +313,7 @@ const resumeData = {
     {
       id: 2,
       title: "Education",
-      fontIcon: "fas fa-graduation-cap",
+      icon: "graduate",
       items: [
         {
           id: 1,
@@ -355,7 +336,7 @@ const resumeData = {
 
 const contactData = {
   id: "contact",
-  contactText: "Contact Me",
+  contactText: "Contact",
   intro: "Have a job opening, a project, or a question? Send me a message.",
   copyText: "Copy email",
   copiedText: "Copied!",
@@ -383,6 +364,7 @@ const footerSocialData = [
   {
     id: 1,
     socialName: "LinkedIn",
+    icon: "linkedin",
     display: "ganesh-sabale",
     socialImg: "fab fa-linkedin",
     socialURL: "https://www.linkedin.com/in/ganesh-sabale-909616211/",
@@ -390,6 +372,7 @@ const footerSocialData = [
   {
     id: 2,
     socialName: "GitHub",
+    icon: "github",
     display: "ganeshsabale99",
     socialImg: "fab fa-github",
     socialURL: "https://github.com/ganeshsabale99",
@@ -397,6 +380,7 @@ const footerSocialData = [
   {
     id: 3,
     socialName: "Email",
+    icon: "mail",
     display: "sabaleganesh99@gmail.com",
     socialImg: "fa fa-envelope",
     socialURL: "mailto:sabaleganesh99@gmail.com",
@@ -410,6 +394,7 @@ const footerSocialData = [
   {
     id: 4,
     socialName: "Phone",
+    icon: "phone",
     display: "+91 84467 84175",
     socialImg: "fa fa-mobile",
     socialURL: "tel:+918446784175",
@@ -417,7 +402,6 @@ const footerSocialData = [
 ];
 
 const copyright = {
-  first__word: "Copyright",
   second__word: `Ganesh Sabale ${new Date().getFullYear()}`,
 };
 

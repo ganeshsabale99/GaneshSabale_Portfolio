@@ -1,26 +1,25 @@
 .skill-group {
-  padding: 1.2rem;
-  text-align: left;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  padding: 16px 0 10px;
+  border-top: 1px solid var(--rule);
 }
 
-.skill-group__title {
-  display: flex;
-  align-items: center;
-  margin: 0 0 1rem;
-  color: #ffffff;
-  font-size: 1.1rem;
-  font-weight: 700;
+.skill-group:last-child {
+  border-bottom: 1px solid var(--rule);
 }
 
-.skill-group__badge {
-  display: flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-right: 0.7rem;
-  border-radius: 12px;
-  background: var(--button-gradient);
-  font-size: 1rem;
+.skill-group h3 {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: inherit;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+@media (max-width: 575px) {
+  .skill-group {
+    grid-template-columns: minmax(0, 1fr);
+    grid-gap: 6px;
+  }
 }

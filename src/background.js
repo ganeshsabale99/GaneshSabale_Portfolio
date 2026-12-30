@@ -1,14 +1,20 @@
 import { useEffect, useState } from "react";
 
-/* The colours themselves are in css/backgrounds.css. The first one is the default. */
+/*
+ * The site uses two of these: "sky" is the light theme and the default, "blue" is
+ * the dark one (see ThemeButton). Their colours are in css/backgrounds.css, and
+ * the glass look of the dark theme is in css/dark.css.
+ */
 export const backgrounds = [
+  { name: "sky", label: "Fresh sky", color: "#e6f2fb", bar: "#e6f2fb" },
+  { name: "slate", label: "Soft slate", color: "#293949", bar: "#1e2a36" },
   { name: "blue", label: "Blue", color: "#0f2a6a", bar: "#0a1c4c" },
   { name: "purple", label: "Purple", color: "#2e1d70", bar: "#1f1450" },
   { name: "teal", label: "Teal", color: "#0b4553", bar: "#06303a" },
   { name: "grey", label: "Grey", color: "#262d3e", bar: "#1a1f2c" },
 ];
 
-const KEY = "background";
+const KEY = "siteTheme";
 const listeners = new Set();
 const find = (name) => backgrounds.find((item) => item.name === name) || backgrounds[0];
 

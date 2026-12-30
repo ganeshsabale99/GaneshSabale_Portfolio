@@ -102,7 +102,9 @@ void main() {
   p.x += steam * sin(time * 2.0 + p.y * 0.11) * 5.0;
 
   vec3 color = pictureAt(p);
-  color += color * steam * 0.35 * sin(time * 1.3 + p.y * 0.06);
+  // a light page behind the steam and under the desk must not flicker
+  float dark = 1.0 - smoothstep(0.55, 0.8, color.r);
+  color += color * steam * dark * 0.35 * sin(time * 1.3 + p.y * 0.06);
   color = eye(color, p, vec2(423.7, 219.2), vec2(12.0, 5.0));
   color = eye(color, p, vec2(466.3, 217.3), vec2(9.5, 4.6));
 
@@ -114,11 +116,10 @@ void main() {
   float on = (1.0 - smoothstep(-0.8, 0.8, edge)) * step(uv.x, 1.0) * step(0.0, uv.x);
   vec3 live = texture2D(code, clamp(uv, 0.0, 1.0), -0.7).rgb;
   live += vec3(0.30, 0.16, 0.08) * exp(-length(at - vec2(985.0, 365.0)) / 45.0);
-  live += vec3(0.02, 0.06, 0.14) * exp(edge / 14.0);
   color = mix(color, live, on * (1.0 - texture2D(lamp, at / vec2(${WIDTH}.0, ${HEIGHT}.0)).r));
 
   // light: the lamp and the strip under the desk breathe very slightly
-  color *= 1.0 + 0.05 * sin(time * 1.4) * smoothstep(560.0, 590.0, at.y);
+  color *= 1.0 + 0.05 * dark * sin(time * 1.4) * smoothstep(560.0, 590.0, at.y);
   gl_FragColor = vec4(color, 1.0);
 }`;
 

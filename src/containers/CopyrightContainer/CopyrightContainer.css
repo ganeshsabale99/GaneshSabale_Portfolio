@@ -1,8 +1,6 @@
 .copyright {
-  border-top: 1px solid rgba(95, 120, 184, 0.35);
-  background-color: var(--page-deep);
-  color: #bac7ec;
-}
-.copyright .lead {
-  font-size: 0.85rem;
+  padding: 24px 0;
+  border-top: 1px solid var(--rule);
+  color: var(--text-soft);
+  font-size: 15px;
 }

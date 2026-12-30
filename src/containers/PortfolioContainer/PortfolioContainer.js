@@ -16,8 +16,7 @@ export default function PortfolioContainer() {
         liveDemo={item.liveDemo}
         projectName={item.projectName}
         imgURL={item.imgURL}
-        fontIcon={item.fontIcon}
-        privateText={portfolioSection.privateText}
+        icon={item.icon}
         category={item.category}
         technologies={item.technologies}
         project__info={item.project__info}
@@ -41,17 +40,9 @@ export default function PortfolioContainer() {
   });
 
   return (
-    <section
-      className="portfolio padding-top-bottom text-center custom__outline"
-      id={portfolioSection.title}
-    >
+    <section className="portfolio site-section" id={portfolioSection.id}>
       <div className="container">
-        <h2
-          className="h2__style text-uppercase d-inline-block position-relative custom__underline mb-5"
-          data-title={portfolioSection.title}
-        >
-          {portfolioSection.title}
-        </h2>
+        <h2 className="site-title">{portfolioSection.title}</h2>
         <p className="portfolio__intro">{portfolioSection.paragraph}</p>
         <div className="gallery__list" role="group" aria-label="Filter projects">
           {filterList}

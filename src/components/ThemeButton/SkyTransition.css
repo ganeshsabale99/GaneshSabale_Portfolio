@@ -1,0 +1,212 @@
+/*
+ * --sky-time is the length of the whole scene; DONE and CHANGE in ThemeButton.js
+ * belong to it. One light sets in the first half, the other rises in the second,
+ * and the page changes its colours in between.
+ */
+.sky {
+  --sky-time: 3.6s;
+  --sky-size: 1;
+  position: fixed;
+  z-index: 1500;
+  top: 84px;
+  right: 4%;
+  overflow: hidden;
+  width: 220px;
+  height: 130px;
+  border-radius: 18px;
+  background: linear-gradient(#a9d5f2, #e2f1fb);
+  box-shadow: 0 10px 30px rgba(10, 30, 60, 0.28);
+  pointer-events: none;
+  transform-origin: 90% 0;
+  animation: sky-window var(--sky-time) ease both;
+  view-transition-name: sky;
+}
+
+@media (min-width: 1283px) {
+  .sky {
+    right: calc(50% - 590px);
+  }
+}
+
+@media (max-width: 767px) {
+  .sky {
+    top: 66px;
+  }
+}
+
+/* on phones the whole scene shrinks to fit between the menu and the job title */
+@media (max-width: 575px) {
+  .sky {
+    --sky-size: 0.42;
+    top: 62px;
+    transform-origin: 100% 0;
+  }
+}
+
+.sky__night,
+.sky__dusk {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.sky__night {
+  background: linear-gradient(#071338, #1a3a86);
+}
+
+.sky__stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  color: #ffffff;
+  box-shadow: 18px 22px, 42px 54px, 60px 16px, 84px 38px, 150px 20px, 168px 58px, 186px 30px, 204px 14px, 28px 78px,
+    198px 74px;
+}
+
+.sky__dusk {
+  background: linear-gradient(rgba(255, 140, 80, 0.1), rgba(255, 140, 80, 0.85));
+  animation: sky-dusk var(--sky-time) ease-in-out both;
+}
+
+.sky__sun,
+.sky__moon {
+  position: absolute;
+  top: 22px;
+  left: 88px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.sky__sun {
+  background-color: #ffc53d;
+  box-shadow: 0 0 0 7px rgba(255, 197, 61, 0.25), 0 0 26px 8px rgba(255, 197, 61, 0.45);
+}
+
+.sky__moon {
+  box-shadow: 0 0 24px 5px rgba(200, 216, 255, 0.4);
+}
+
+.sky__hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 46px;
+}
+
+.sky--to-night .sky__night,
+.sky--to-night .sky__night-hills {
+  animation: sky-show var(--sky-time) ease-in-out both;
+}
+.sky--to-day .sky__night,
+.sky--to-day .sky__night-hills {
+  animation: sky-hide var(--sky-time) ease-in-out both;
+}
+.sky--to-night .sky__sun,
+.sky--to-day .sky__moon {
+  animation: sky-set var(--sky-time) both;
+}
+.sky--to-night .sky__moon,
+.sky--to-day .sky__sun {
+  animation: sky-rise var(--sky-time) both;
+}
+
+/* the page itself fades softly from one theme to the other */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 1.3s;
+}
+
+::view-transition-old(sky) {
+  display: none;
+}
+
+::view-transition-new(sky) {
+  animation: none;
+}
+
+@keyframes sky-window {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(calc(var(--sky-size) * 0.92));
+  }
+  9%,
+  91% {
+    opacity: 1;
+    transform: scale(var(--sky-size));
+  }
+}
+
+@keyframes sky-dusk {
+  0%,
+  12%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  44% {
+    opacity: 1;
+  }
+}
+
+@keyframes sky-show {
+  0%,
+  28% {
+    opacity: 0;
+  }
+  68%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sky-hide {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  68%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* a curve, not a straight line: across first, then down behind the hills */
+@keyframes sky-set {
+  0%,
+  9% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  28% {
+    transform: translate(34px, 22px);
+    animation-timing-function: linear;
+  }
+  45%,
+  100% {
+    transform: translate(58px, 118px);
+  }
+}
+
+@keyframes sky-rise {
+  0%,
+  46% {
+    transform: translate(-58px, 118px);
+    animation-timing-function: linear;
+  }
+  64% {
+    transform: translate(-34px, 22px);
+    animation-timing-function: ease-out;
+  }
+  84%,
+  100% {
+    transform: none;
+  }
+}

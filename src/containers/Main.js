@@ -1,6 +1,5 @@
 import React, { Component } from "react";
 import GlassBackdrop from "../components/GlassBackdrop/GlassBackdrop";
-import ColorContainer from "./ColorContainer/ColorContainer";
 import HeaderContainer from "./HeaderContainer/HeaderContainer";
 import PortfolioContainer from "./PortfolioContainer/PortfolioContainer";
 import SkillContainer from "./SkillContainer/SkillContainer";
@@ -14,7 +13,6 @@ export default class Main extends Component {
   render() {
     return (
       <>
-        <ColorContainer />
         <HeaderContainer />
         <HeaderInfoContainer />
         <main>

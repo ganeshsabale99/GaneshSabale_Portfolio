@@ -32,13 +32,14 @@ export function main() {
   const changeMe = "--main-color";
   /* setting the color from the localStorage  by retrieving */
 
-  document.documentElement.style.setProperty(
-    changeMe,
-    localStorage.getItem("colorStored")
-  );
-
-  /*  getting value of  */
+  /* only while the colour box (ColorContainer) is on the page */
   list = document.querySelectorAll("[data-color]");
+  if (list.length) {
+    document.documentElement.style.setProperty(
+      changeMe,
+      localStorage.getItem("accentColor")
+    );
+  }
   // console.log(list.length);
 
   for (let i = 0; i < list.length; ++i) {
@@ -47,7 +48,7 @@ export function main() {
       function (e) {
         // store attribute value in localStorage
         localStorage.setItem(
-          "colorStored",
+          "accentColor",
           e.target.getAttribute("data-color")
         );
         // console.log("attribute value " + e.target.getAttribute('data-color'));
@@ -57,7 +58,7 @@ export function main() {
           changeMe,
           e.target.getAttribute("data-color")
         );
-        // console.log("My local storage value " + localStorage.getItem("colorStored"));
+        // console.log("My local storage value " + localStorage.getItem("accentColor"));
       },
       false
     );
@@ -108,7 +109,7 @@ export function main() {
   });
 
   // Add smooth scrolling
-  $("#navbar a, .hero-info__actions a").on("click", function (e) {
+  $("#navbar a, .hero-info__actions a:not([download])").on("click", function (e) {
     // Check for a hash value
     if (this.hash !== "") {
       // Prevent default behavior

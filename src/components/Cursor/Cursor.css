@@ -42,7 +42,7 @@
   left: -4px;
   width: 8px;
   height: 8px;
-  background-color: #ffffff;
+  background-color: var(--strong);
   box-shadow: 0 0 0 1px rgba(3, 10, 40, 0.55);
 }
 
@@ -51,12 +51,11 @@
   left: -18px;
   width: 36px;
   height: 36px;
-  border: 2px solid var(--main-color, #3fbcff);
-  box-shadow: 0 0 14px rgba(63, 188, 255, 0.35);
+  border: 1.5px solid var(--strong);
 }
 
 .cursor-on-link .cursor__ring {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(var(--accent), 0.18);
   transform: scale(1.45);
 }
 

@@ -1,27 +1,13 @@
 .navbar {
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid transparent;
-  transition: padding 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+  background-color: var(--page);
+  transition: background-color 0.2s ease;
 }
 
-/* clear at the top of the page, dark glass once the page moves under it */
 .header--scrolled .navbar {
-  padding: 8px 0;
-  border-color: rgba(150, 185, 255, 0.18);
-  background-color: rgba(var(--bar), 0.78);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-.header__progress {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #0b5cff, var(--main-color));
-  transform: scaleX(0);
-  transform-origin: left;
+  border-color: var(--rule);
+  background-color: var(--surface);
 }
 
 /* menu button: three bars that turn into a cross */
@@ -30,19 +16,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
   padding: 0;
-  border: 1px solid rgba(150, 185, 255, 0.35);
-  border-radius: 12px;
-  background-color: rgba(var(--raised), 0.4);
+  border: 0;
+  background: none;
 }
 
 .menu-button span {
   width: 20px;
   height: 2px;
-  border-radius: 1px;
-  background-color: #ffffff;
+  background-color: var(--strong);
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -62,9 +47,12 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
+.menu-button:focus {
+  outline: none;
+}
+
 .menu-button:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+  outline: 2px solid var(--main-color);
 }
 
 @media (min-width: 768px) {
@@ -74,18 +62,7 @@
 }
 
 @media (max-width: 767px) {
-  .navbar-collapse .navbar-nav {
-    margin-top: 12px;
-    padding: 10px;
-    border: 1px solid rgba(150, 185, 255, 0.24);
-    border-radius: 18px;
-    background-color: var(--menu);
-  }
-}
-
-/* very small phones: keep the name and both buttons on one line */
-@media (max-width: 359px) {
-  .navbar .logo .logo__name {
-    font-size: 17px;
+  .navbar {
+    padding: 8px 0;
   }
 }

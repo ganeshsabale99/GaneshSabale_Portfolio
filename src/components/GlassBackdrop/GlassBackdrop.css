@@ -15,13 +15,14 @@
   left: 0;
   width: 100%;
   height: 100vh;
+  opacity: var(--effects);
   pointer-events: none;
 }
 
 /* melts the top of the sections into the bottom of the hero */
 .glass-backdrop__blend {
   position: absolute;
-  top: 0;
+  top: -2px; /* no gap when the section starts at half a pixel */
   right: 0;
   left: 0;
   height: 420px;
@@ -51,6 +52,12 @@
   top: 20vh;
   left: 30vw;
   background: radial-gradient(closest-side, rgba(var(--drift-three), 0.28), rgba(var(--drift-three), 0));
+}
+
+/* the light theme only has the moving lines */
+[data-background="sky"] .glass-backdrop__glow,
+[data-background="sky"] .glass-backdrop__blend {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
