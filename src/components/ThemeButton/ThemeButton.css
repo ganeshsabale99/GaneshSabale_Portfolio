@@ -1,27 +1,14 @@
+.theme {
+  position: relative;
+  margin-left: auto;
+}
+
 .theme-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 44px;
   height: 44px;
-  margin-left: auto;
   border: 0;
   background: none;
-  color: var(--strong);
-}
-
-.theme-button svg {
-  width: 21px;
-  height: 21px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.theme-button:hover {
-  color: var(--main-color);
 }
 
 .theme-button:focus {
@@ -33,14 +20,19 @@
 }
 
 @media (min-width: 768px) {
-  .theme-button {
+  .theme {
     order: 3;
     margin: 0 -12px 0 12px;
+    transition: margin-left 0.35s ease;
+  }
+  /* the links move over to make room for him */
+  .theme--busy {
+    margin-left: 58px;
   }
 }
 
 @media (max-width: 767px) {
-  .theme-button {
+  .theme {
     margin-right: 8px;
   }
 }
